@@ -2,6 +2,8 @@
 
 A real-time A–E label for prompts on **chatgpt.com**: predicted while you type, tracked live while the answer is generated, measured after — with tips such as "Thinking isn't needed for translation: switch to Instant, −87 % CO₂, ~7× faster". Built for MindShift 3.0 (GDSC ENET'Com) on `master_environmental_dataset.csv`.
 
+**🎥 Demo video:** https://drive.google.com/file/d/18f5dXHyyxVTsgtVrkzIeqkW-xnHgzJ_4/view?usp=sharing
+
 > 🚧 Work in progress during the hackathon. The full README is task T53 in `TASKS.md`.
 
 ## What's here so far
