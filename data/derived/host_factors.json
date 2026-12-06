@@ -1,0 +1,174 @@
+{
+ "hosts": {
+  "DeepSeek": {
+   "hardware": "DGX H800",
+   "pue": 1.27,
+   "cif": 0.6,
+   "wue_site": 1.2,
+   "wue_source": 6.016
+  },
+  "xAI": {
+   "hardware": "DGX H200/H100",
+   "pue": 1.5,
+   "cif": 0.385,
+   "wue_site": 0.36,
+   "wue_source": 3.142
+  },
+  "Google": {
+   "hardware": "TPU V6e",
+   "pue": 1.09,
+   "cif": 0.231,
+   "wue_site": 0.3,
+   "wue_source": 1.1
+  },
+  "Anthropic": {
+   "hardware": "DGX H200/H100",
+   "pue": 1.14,
+   "cif": 0.3,
+   "wue_site": 0.18,
+   "wue_source": 5.12
+  },
+  "Azure": {
+   "hardware": "DGX H200/H100",
+   "pue": 1.12,
+   "cif": 0.34,
+   "wue_site": 0.3,
+   "wue_source": 4.35
+  },
+  "AWS": {
+   "hardware": "DGX H200/H100",
+   "pue": 1.14,
+   "cif": 0.3,
+   "wue_site": 0.18,
+   "wue_source": 5.12
+  }
+ },
+ "power": {
+  "DGX A100|Large": {
+   "gpu_kw": 3.2,
+   "non_kw": 3.3,
+   "u_max": 0.15,
+   "u_min": 0.125,
+   "u_non": 0.0625
+  },
+  "DGX A100|Medium": {
+   "gpu_kw": 3.2,
+   "non_kw": 3.3,
+   "u_max": 0.07,
+   "u_min": 0.0625,
+   "u_non": 0.0312
+  },
+  "DGX H200/H100|Large": {
+   "gpu_kw": 5.6,
+   "non_kw": 4.6,
+   "u_max": 0.075,
+   "u_min": 0.055,
+   "u_non": 0.0625
+  },
+  "DGX H200/H100|Medium": {
+   "gpu_kw": 5.6,
+   "non_kw": 4.6,
+   "u_max": 0.045,
+   "u_min": 0.03,
+   "u_non": 0.03125
+  },
+  "DGX H200/H100|Micro": {
+   "gpu_kw": 5.6,
+   "non_kw": 4.6,
+   "u_max": 0.0125,
+   "u_min": 0.0075,
+   "u_non": 0.0087
+  },
+  "DGX H200/H100|Nano": {
+   "gpu_kw": 5.6,
+   "non_kw": 4.6,
+   "u_max": 0.01,
+   "u_min": 0.0055,
+   "u_non": 0.0087
+  },
+  "DGX H200/H100|Small": {
+   "gpu_kw": 5.6,
+   "non_kw": 4.6,
+   "u_max": 0.025,
+   "u_min": 0.017,
+   "u_non": 0.016
+  },
+  "DGX H800|Large": {
+   "gpu_kw": 5.6,
+   "non_kw": 4.6,
+   "u_max": 0.075,
+   "u_min": 0.055,
+   "u_non": 0.0625
+  },
+  "TPU V6e|Large": {
+   "gpu_kw": 1.2,
+   "non_kw": 0.96,
+   "u_max": 0.1125,
+   "u_min": 0.1,
+   "u_non": 0.1
+  }
+ },
+ "per_second_large": {
+  "DeepSeek": {
+   "energy_wh": 0.22983,
+   "co2_g": 0.1379,
+   "water_ml": 1.59985
+  },
+  "xAI": {
+   "energy_wh": 0.27146,
+   "co2_g": 0.10451,
+   "water_ml": 0.91807
+  },
+  "Google": {
+   "energy_wh": 0.06767,
+   "co2_g": 0.01563,
+   "water_ml": 0.09306
+  },
+  "Anthropic": {
+   "energy_wh": 0.20631,
+   "co2_g": 0.06189,
+   "water_ml": 1.08887
+  },
+  "Azure": {
+   "energy_wh": 0.20269,
+   "co2_g": 0.06891,
+   "water_ml": 0.93599
+  },
+  "AWS": {
+   "energy_wh": 0.20631,
+   "co2_g": 0.06189,
+   "water_ml": 1.08887
+  }
+ },
+ "formula_check": {
+  "median_ratio_point": 0.9834519688843093,
+  "iqr_point": [
+   0.9376486072963068,
+   1.0040526443767641
+  ],
+  "median_ratio_percentile_average": 1.0043726189118387,
+  "iqr_percentile_average": [
+   1.0000000000000002,
+   1.0174410950931003
+  ],
+  "carbon_identity_share": 1.0,
+  "n_rows": 42400,
+  "new_csv_overlap": {
+   "n_overlap_rows": 7162,
+   "n_overlap_models": 46,
+   "median_ratio_all": 1.0011,
+   "iqr_all": [
+    0.8873,
+    1.1379
+   ],
+   "same_host_rows": 6280,
+   "median_ratio_same_host": 0.9997,
+   "iqr_same_host": [
+    0.8939,
+    1.103
+   ],
+   "carbon_identity_share": 1.0
+  }
+ },
+ "note": "Verified host & hardware factors from master_environmental_dataset.csv (Jegham et al. Eq. 1-2), cross-checked on 7,162 overlapping rows against the updated Artificial Analysis CSV (same-host median ratio 1.000)."
+}

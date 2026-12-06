@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoLabel dashboard</title>
+<style>
+  :root {
+    --ink: #191919; --muted: #5f6368; --line: #e3e5e8; --bg: #f6f7f4; --card: #fff;
+    --A: #038141; --B: #85BB2F; --C: #FECB02; --D: #EE8100; --E: #E63E11;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 1120px; margin: 0 auto; padding: 20px 20px 48px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
+  h1 small { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+  h2 { margin: 0 0 10px; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa0a6; }
+  .dot.on { background: var(--A); } .dot.off { background: var(--E); }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .row { display: grid; gap: 16px; margin-bottom: 16px; }
+  .top { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); align-items: stretch; }
+  .two { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 860px) { .top, .two { grid-template-columns: 1fr; } }
+
+  /* Nutri-Score strip: the grade counts */
+  .strip { display: flex; gap: 6px; align-items: flex-end; margin-top: 4px; }
+  .strip div { flex: 1; text-align: center; }
+  .strip .letter { display: block; border-radius: 8px; padding: 6px 0; font-weight: 800; font-size: 22px; color: #fff; }
+  .strip .count { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .A { background: var(--A); } .B { background: var(--B); } .C { background: var(--C); color: var(--ink) !important; }
+  .D { background: var(--D); } .E { background: var(--E); }
+  .strip .B.letter { color: var(--ink); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 560px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fcfcfb; }
+  .card span { display: block; font-size: 12px; color: var(--muted); }
+  .card b { display: block; font-size: 22px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .card i { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+  .card.saved { border-color: #b9dcc7; background: #f2faf5; } .card.saved b { color: #02632f; }
+
+  .chartbox { position: relative; height: 250px; }
+  .chartbox .fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; color: var(--muted); padding: 16px; }
+
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+  .seg button { border: 0; background: #fff; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .scale h3 { margin: 12px 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .scale ul { margin: 0; padding: 0; list-style: none; }
+  .scale li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px dashed var(--line); font-variant-numeric: tabular-nums; }
+  .scale li:last-child { border-bottom: 0; }
+  .scale li em { font-style: normal; color: var(--muted); }
+  .scale .big { font-size: 15px; margin: 2px 0 6px; }
+
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  td.num, th.num { text-align: right; }
+  .g { display: inline-block; min-width: 1.9em; text-align: center; border-radius: 5px; color: #fff; font-weight: 800; padding: 1px 4px; }
+  .g.B { color: var(--ink); }
+  .range { color: var(--muted); font-size: 12px; margin-left: 4px; }
+  tr.new td { animation: flash 2.4s ease-out; }
+  @keyframes flash { from { background: #fff6c2; } to { background: transparent; } }
+  .empty { color: var(--muted); padding: 22px 6px; text-align: center; }
+  .ml-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .ml-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ml-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  @media (max-width: 860px) { .ml-figs { grid-template-columns: 1fr; } }
+  .ml-figs img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .ret-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .ret-pill { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; background: #fcfcfb; font-size: 12.5px; }
+  footer { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
+  footer p { margin: 4px 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>EcoLabel <small>a Nutri-Score for AI replies</small></h1>
+    <div class="status" id="status"><span class="dot" id="dot"></span><span id="statustext">connecting…</span></div>
+  </header>
+
+  <div class="row top">
+    <section class="panel" aria-labelledby="h-grades">
+      <h2 id="h-grades">Replies by grade</h2>
+      <div class="strip" id="strip"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-totals">
+      <h2 id="h-totals">Totals</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+  </div>
+
+  <div class="row two">
+    <section class="panel" aria-labelledby="h-chart">
+      <h2 id="h-chart">CO₂ of the last replies (g, one bar per reply, colour = grade)</h2>
+      <div class="chartbox">
+        <canvas id="chart" role="img" aria-label="Bar chart of grams of CO2 per reply, coloured by grade"></canvas>
+        <div class="fallback" id="chartfallback">The chart library could not be loaded (offline?). Everything else on this page still works.</div>
+      </div>
+    </section>
+    <section class="panel scale" aria-labelledby="h-scale">
+      <h2 id="h-scale">If many replies looked like these</h2>
+      <div class="seg" role="group" aria-label="Number of replies">
+        <button type="button" data-n="1000" aria-pressed="false">1,000</button>
+        <button type="button" data-n="1000000" aria-pressed="false">1 million</button>
+        <button type="button" data-n="1000000000" aria-pressed="true">1 billion</button>
+      </div>
+      <div id="scale"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="h-events">
+    <h2 id="h-events">Latest replies</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>Time</th><th>Source</th><th>Site</th><th>Mode</th><th>Task</th><th>Grade</th>
+          <th class="num">CO₂ (g)</th><th class="num">Water (mL)</th><th class="num">Energy (Wh)</th><th class="num">Seconds</th><th class="num">If Instant</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>No reply measured yet. Send a prompt on chatgpt.com with the EcoLabel extension on: it appears here within 2 seconds.</div>
+  </section>
+
+  <section class="panel" style="margin-top: 16px;" aria-labelledby="h-ml">
+    <h2 id="h-ml">AI on the dataset (validated on /api/ml)</h2>
+    <div class="ml-grid" id="ml-cards"></div>
+    <div id="ml-retention"></div>
+    <div class="ml-figs">
+      <img src="/figures/fig_energy_before_first_word.png" alt="Energy spent before the first word vs writing" loading="lazy">
+      <img src="/figures/fig_co2_by_reasoning_level.png" alt="CO2 per Medium query by reasoning level" loading="lazy">
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Potential saving</b> = what Instant would have avoided on replies where the thinking policy says Instant is enough for the task. It only becomes real if the advice is followed.</p>
+    <p>Footprint = the paper's formula (<i>How Hungry is AI?</i>, Jegham et al.) applied to the seconds measured in your browser (network delay included, so slightly over-estimated). Grade cut-offs are relative to the dataset's models. <span id="eqnote"></span></p>
+    <p>Prompt text never reaches this page or the engine: only labels, timings and numbers do. <a href="/docs">API docs</a></p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js" defer></script>
+<script>
+"use strict";
+const GRADES = ["A", "B", "C", "D", "E"];
+const COLORS = { A: "#038141", B: "#85BB2F", C: "#FECB02", D: "#EE8100", E: "#E63E11" };
+const MODES = { no_thinking: "Instant", thinking: "Thinking", thinking_extended: "Thinking (extended)", auto: "Auto" };
+const SOURCES = { extension: "🌐", popup: "🧩", sdk: "💻" };  // icon only (the name is the tooltip) to keep the table narrow
+// names of the dataset's own equivalence columns (engine/store.py, data/derived/equivalents.json): no further interpretation
+const EQ_NAMES = {
+  atlantic_flights: "Atlantic flights", gasoline_cars: "gasoline cars", household_energy: "households' energy",
+  university_energy: "university energy", olympic_pools: "Olympic swimming pools", people_drinking_water: "people's annual drinking water",
+};
+const EQ_GROUPS = [["CO₂", ["atlantic_flights", "gasoline_cars"]], ["Energy", ["household_energy", "university_energy"]], ["Water", ["olympic_pools", "people_drinking_water"]]];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "—").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = (v, d = 2) => (v == null || !isFinite(v) ? "—" : Number(v).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d }));
+
+// a quantity with a readable unit: scale(value, [[factor, unit], ...]) picks the biggest unit that keeps the number >= 1
+function withUnit(v, units) {
+  if (v == null || !isFinite(v)) return "—";
+  let best = units[0];
+  for (const u of units) if (Math.abs(v) >= u[0]) best = u;
+  const x = v / best[0];
+  return `${x >= 100 ? Math.round(x).toLocaleString() : x.toLocaleString(undefined, { maximumSignificantDigits: 3 })} ${best[1]}`;
+}
+const CO2 = [[1, "g"], [1e3, "kg"], [1e6, "t"]];
+const WATER = [[1, "mL"], [1e3, "L"], [1e6, "m³"]];
+const ENERGY = [[1, "Wh"], [1e3, "kWh"], [1e6, "MWh"]];
+
+// a count of equivalents; tiny values use powers of ten instead of a long run of zeros
+function count(v) {
+  if (v == null || !isFinite(v)) return "—";
+  if (v === 0) return "0";
+  const a = Math.abs(v);
+  if (a >= 1e9) return (v / 1e9).toLocaleString(undefined, { maximumSignificantDigits: 3 }) + " billion";
+  if (a >= 1e6) return (v / 1e6).toLocaleString(undefined, { maximumSignificantDigits: 3 }) + " million";
+  if (a >= 100) return Math.round(v).toLocaleString();
+  if (a >= 0.01) return v.toLocaleString(undefined, { maximumSignificantDigits: 2 });
+  const e = Math.floor(Math.log10(a));
+  const sup = String(e).replace("-", "⁻").replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+  return `${(v / 10 ** e).toFixed(1)} × 10${sup}`;
+}
+
+const POLL_MS = 1000;  // a new reply shows within about 1 s (T40: "within 2 s"); the engine is local, so polling is cheap
+let scaleN = 1e9, last = null, lastMaxId = null, lastSig = null, chart = null;
+
+function renderStrip(by) {
+  $("strip").innerHTML = GRADES.map(g => `<div><span class="letter ${g}">${g}</span><span class="count">${(by && by[g]) || 0}</span></div>`).join("");
+}
+
+function renderCards(s) {
+  const t = s.totals, v = s.savings, p = s.per_event;
+  const card = (label, value, sub, cls = "") => `<div class="card ${cls}"><span>${label}</span><b>${value}</b><i>${sub ?? "&nbsp;"}</i></div>`;
+  $("cards").innerHTML = [
+    card("Replies measured", t.events.toLocaleString(), p ? `average ${num(p.seconds, 1)} s` : "none yet"),
+    card("CO₂", withUnit(t.co2_g, CO2), p ? `${num(p.co2_g)} g per reply` : null),
+    card("Water", withUnit(t.water_ml, WATER), p ? `${num(p.water_ml, 1)} mL per reply` : null),
+    card("Energy", withUnit(t.energy_wh, ENERGY), p ? `${num(p.energy_wh)} Wh per reply` : null),
+    card("Potential CO₂ saving", withUnit(v.co2_g, CO2), v.events_with_saving ? `${num(v.pct_of_co2, 0)} % of CO₂, on ${v.events_with_saving} replies` : "no reply where Instant was enough", "saved"),
+    card("Potential water saving", withUnit(v.water_ml, WATER), v.events_with_saving ? `${withUnit(v.energy_wh, ENERGY)} of energy` : null, "saved"),
+  ].join("");
+}
+
+function renderScale(s) {
+  const el = $("scale");
+  const row = (s.scale_up || []).find(r => r.replies === scaleN);
+  if (!row) { el.innerHTML = `<p class="empty">Appears after the first measured reply.</p>`; return; }
+  const per = s.per_event;
+  const eqRows = (ids, eq) => ids.filter(id => eq[id] != null).map(id => `<li><span>${esc(EQ_NAMES[id] || id)}</span><b>${count(eq[id])}</b></li>`).join("");
+  const parts = [`<p class="big">${num(scaleN, 0)} replies like these: <b>${withUnit(row.total.co2_g, CO2)}</b> CO₂, <b>${withUnit(row.total.water_ml, WATER)}</b> water, <b>${withUnit(row.total.energy_wh, ENERGY)}</b> energy.</p>`];
+  for (const [title, ids] of EQ_GROUPS) parts.push(`<h3>${title} ≈</h3><ul>${eqRows(ids, row.total.equivalents)}</ul>`);
+  parts.push(`<h3>Potential saving ≈</h3><ul>
+    <li><span>CO₂</span><b>${withUnit(row.saving.co2_g, CO2)}</b></li>
+    <li><span>${EQ_NAMES.atlantic_flights}</span><b>${count(row.saving.equivalents.atlantic_flights)}</b></li>
+    <li><span>${EQ_NAMES.olympic_pools}</span><b>${count(row.saving.equivalents.olympic_pools)}</b></li></ul>`);
+  el.innerHTML = parts.join("");
+}
+
+function renderRows(events, fresh) {
+  $("empty").hidden = events.length > 0;
+  $("rows").innerHTML = events.map(e => {
+    const range = e.grade_min && e.grade_max && e.grade_min !== e.grade_max ? `<span class="range">${esc(e.grade_min)}–${esc(e.grade_max)}</span>` : "";
+    const saving = e.saving_pct > 0 ? `<span title="what ${esc(MODES[e.saving_mode] || e.saving_mode)} would have saved on this reply">−${num(e.saving_pct, 0)} %</span>` : "—";
+    return `<tr class="${fresh.has(e.id) ? "new" : ""}">
+      <td>${esc(e.ts ? new Date(e.ts).toLocaleTimeString() : null)}</td><td><span title="source: ${esc(e.source)}" aria-label="source: ${esc(e.source)}">${esc(SOURCES[e.source] || e.source)}</span></td><td>${esc(e.site)}</td>
+      <td>${esc(MODES[e.mode] || e.mode)}</td><td>${esc((e.task || "").replace(/_/g, " ") || null)}</td>
+      <td><span class="g ${esc(e.grade)}">${esc(e.grade)}</span>${range}</td>
+      <td class="num">${num(e.co2_g)}</td><td class="num">${num(e.water_ml, 1)}</td><td class="num">${num(e.energy_wh)}</td>
+      <td class="num">${num(e.total_s, 1)}</td><td class="num">${saving}</td></tr>`;
+  }).join("");
+}
+
+function renderChart(events) {
+  if (typeof Chart === "undefined") { $("chartfallback").style.display = "flex"; $("chart").style.display = "none"; return; }
+  const ev = events.slice(0, 20).reverse();  // oldest on the left
+  const data = {
+    labels: ev.map(e => (e.ts ? new Date(e.ts).toLocaleTimeString() : "")),
+    datasets: [{ data: ev.map(e => e.co2_g), backgroundColor: ev.map(e => COLORS[e.grade] || "#9aa0a6"), borderRadius: 4, maxBarThickness: 46 }],
+  };
+  if (!chart) {
+    chart = new Chart($("chart"), {
+      type: "bar", data,
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: {
+            title: items => { const e = chart.$events[items[0].dataIndex]; return `Grade ${e.grade} · ${num(e.co2_g)} g CO₂`; },
+            label: item => { const e = chart.$events[item.dataIndex]; return `${MODES[e.mode] || e.mode} · ${(e.task || "task unknown").replace(/_/g, " ")} · ${num(e.total_s, 1)} s`; },
+          } },
+        },
+        scales: { y: { beginAtZero: true, title: { display: true, text: "g CO₂ per reply" } }, x: { ticks: { maxRotation: 0, autoSkip: true } } },
+      },
+    });
+  } else { chart.data = data; }
+  chart.$events = ev;
+  chart.update();
+}
+
+function setStatus(ok, text) { $("dot").className = "dot " + (ok ? "on" : "off"); $("statustext").textContent = text; }
+
+async function refresh() {
+  try {
+    const r = await fetch("/api/stats", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const s = await r.json();
+    last = s;
+    const ids = s.events.map(e => e.id);
+    const sig = JSON.stringify([s.totals, ids]);
+    if (sig !== lastSig) {  // redraw only when something changed, so a new row's highlight is not restarted by the next poll
+      const fresh = new Set(lastMaxId == null ? [] : ids.filter(id => id > lastMaxId));
+      lastMaxId = ids.length ? Math.max(...ids) : lastMaxId;
+      lastSig = sig;
+      renderStrip(s.by_grade); renderCards(s); renderScale(s); renderRows(s.events, fresh); renderChart(s.events);
+      if (s.equivalents) $("eqnote").textContent = `Equivalents use the dataset's own factors (snapshot ${s.equivalents.snapshot_date}); 1 billion is the scale of its equivalence columns.`;
+    }
+    setStatus(true, `engine online · updated ${new Date().toLocaleTimeString()}`);
+  } catch (err) {
+    setStatus(false, "engine not reachable: showing the last data (is uvicorn running on port 8000?)");
+  }
+}
+
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  scaleN = Number(b.dataset.n);
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  if (last) renderScale(last);
+}));
+
+async function loadMl() {
+  try {
+    const r = await fetch("/api/ml", { cache: "no-store" });
+    if (!r.ok) return;
+    const ml = await r.json();
+    const imp = ml.skill_imputer || {};
+    const maeMap = Object.fromEntries((imp.mae_random15 || []).map(x => [x.method, x.mae]));
+    const grp = ml.grouping || {};
+    const gf = ml.greener_finder || {};
+    const hc = ml.honest_checks || {};
+    const ov = (ml.formula_check || {}).new_csv_overlap || {};
+    const card = (label, value, sub) => `<div class="card"><span>${esc(label)}</span><b>${esc(value)}</b><i>${esc(sub)}</i></div>`;
+    $("ml-cards").innerHTML = [
+      card("Skill imputer (Iterative + BR)", `${num(maeMap["iterative + BayesianRidge"], 2)} pts MAE`, `vs ${num(maeMap["two-way additive"], 2)} two-way · LOO ${num((imp.mae_leave_one_cell_out || {})["iterative + BayesianRidge"], 2)} (${imp.models || "—"} models)`),
+      card("Unsupervised grouping (k-means)", `k = ${grp.best_k ?? "—"} (sil ${num((grp.silhouette_by_k || {})[String(grp.best_k)], 3)})`, `${((grp.crosstab || {}).true || {})["Thinking-type"] ?? "—"}/${(((grp.crosstab || {}).true || {})["Thinking-type"] || 0) + (((grp.crosstab || {}).false || {})["Thinking-type"] || 0)} Thinking-type are reasoning models`),
+      card("Greener-models finder", `${num((gf.coverage || 0) * 100, 1)} % coverage`, `median −${num((gf.median_top_saving || 0) * 100, 1)} % CO₂ · ${num((gf.share_estimated || 0) * 100, 1)} % estimated`),
+      card("Honest check (unseen models)", `R² ${num(hc.r2_unseen_models, 2)} vs ${num(hc.leakage_r2_random_rows, 2)} random`, `error ${num((hc.unseen_models_median_error_ml || 0) * 100, 0)} % vs ${num((hc.unseen_models_median_error_baseline || 0) * 100, 0)} % baseline · overlap ratio ${num(ov.median_ratio_same_host, 3)}`),
+    ].join("");
+
+    const th = ml.thinking || {};
+    const ret = th.instant_vs_thinking_retention || {};
+    const pills = Object.entries(ret).map(([k, v]) => `<span class="ret-pill"><b>${esc(k.replace(/_/g, " "))}</b>: ${Math.round(v * 100)} %</span>`).join("");
+    $("ml-retention").innerHTML = pills
+      ? `<div style="font-size:12.5px;color:var(--muted);"><b>Instant keeps this share of Thinking's score</b> (${esc(th.reference_family || "reference")}: ${esc(th.instant_level || "Instant")} ÷ ${esc(th.thinking_level || "Thinking")}):</div><div class="ret-pills">${pills}</div>`
+      : "";
+  } catch (_e) {}
+}
+
+renderStrip(null);
+window.addEventListener("load", () => { loadMl(); refresh(); setInterval(refresh, POLL_MS); });
+</script>
+</body>
+</html>

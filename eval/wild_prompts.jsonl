@@ -1,0 +1,60 @@
+{"id": "w00", "task": "math", "text": "what's 15% of 240?"}
+{"id": "w01", "task": "math", "text": "A rectangle has a perimeter of 36 cm and its length is twice its width. What is its area?"}
+{"id": "w02", "task": "math", "text": "solve for x: 3(x - 4) = 2x + 7"}
+{"id": "w03", "task": "math", "text": "Find all real solutions of x^3 - 6x^2 + 11x - 6 = 0"}
+{"id": "w04", "task": "math", "text": "If I invest $5,000 at 4% compound interest annually, how much will I have after 10 years?"}
+{"id": "w05", "task": "math", "text": "Prove that the sum of the first n odd numbers is n squared."}
+{"id": "w06", "task": "math", "text": "How many ways can 5 people sit around a circular table?"}
+{"id": "w07", "task": "math", "text": "calculate the derivative of ln(x^2 + 1)"}
+{"id": "w08", "task": "math", "text": "A train leaves at 9:15 going 80 km/h, another leaves at 10:00 going 100 km/h. When does the second one catch up?"}
+{"id": "w09", "task": "math", "text": "What is the probability of getting a sum of 8 when rolling two dice?"}
+{"id": "w10", "task": "code", "text": "write a python function to check if a string is a palindrome"}
+{"id": "w11", "task": "code", "text": "Why am I getting 'TypeError: undefined is not a function' when I call array.map in my React component?"}
+{"id": "w12", "task": "code", "text": "How do I center a div horizontally and vertically with CSS?"}
+{"id": "w13", "task": "code", "text": "Can you convert this for loop into a list comprehension? for i in range(10): if i % 2 == 0: squares.append(i*i)"}
+{"id": "w14", "task": "code", "text": "Write a SQL query to find the second highest salary from an Employee table"}
+{"id": "w15", "task": "code", "text": "what does the git command rebase -i do"}
+{"id": "w16", "task": "code", "text": "I have a Java NullPointerException on line 42 of my servlet: java.lang.NullPointerException at com.app.UserServlet.doGet(UserServlet.java:42). What's wrong?"}
+{"id": "w17", "task": "code", "text": "Implement an LRU cache in C++"}
+{"id": "w18", "task": "code", "text": "regex to match an email address in javascript"}
+{"id": "w19", "task": "code", "text": "Write a bash script that renames all .txt files in a folder to .md"}
+{"id": "w20", "task": "rewrite_translate", "text": "Translate 'where is the nearest pharmacy?' into Spanish"}
+{"id": "w21", "task": "rewrite_translate", "text": "can you make this email sound more professional: hey, just checking if you got my last message. need the report asap thx"}
+{"id": "w22", "task": "rewrite_translate", "text": "Rewrite the following paragraph so a ten year old can understand it: Photosynthesis is the process by which green plants convert light energy into chemical energy."}
+{"id": "w23", "task": "rewrite_translate", "text": "Fix the grammar: me and him goes to the store yesterday and buyed some apple"}
+{"id": "w24", "task": "rewrite_translate", "text": "Translate this to French: The meeting has been moved to Thursday at 3 pm. Please confirm your attendance."}
+{"id": "w25", "task": "rewrite_translate", "text": "Paraphrase this sentence: The company's revenue declined sharply in the third quarter due to supply chain disruptions."}
+{"id": "w26", "task": "rewrite_translate", "text": "How would you say 'thank you for your patience' in German?"}
+{"id": "w27", "task": "rewrite_translate", "text": "Reword this to be less aggressive: You never listen and your work is always late."}
+{"id": "w28", "task": "rewrite_translate", "text": "Please proofread the text below and correct any spelling mistakes. Teh quick brown fox jumpd over teh lazy dog."}
+{"id": "w29", "task": "rewrite_translate", "text": "translate into arabic: good morning, how are you today?"}
+{"id": "w30", "task": "summarize_extract", "text": "Summarize the plot of Romeo and Juliet in three sentences."}
+{"id": "w31", "task": "summarize_extract", "text": "tl;dr: The city council voted 7-2 on Tuesday to approve a new bike lane network spanning 40 miles, funded by a state grant. Opponents argued it would remove parking spaces downtown, while supporters cited safety data showing a drop in cyclist injuries."}
+{"id": "w32", "task": "summarize_extract", "text": "Extract all the email addresses from this text: Contact john@acme.com or sales@acme.com, and for press write to press@acme.org."}
+{"id": "w33", "task": "summarize_extract", "text": "List the main points of the following abstract: We propose a new method for image segmentation based on graph cuts that reduces memory use by 40% while maintaining accuracy."}
+{"id": "w34", "task": "summarize_extract", "text": "Can you pull out the dates and names mentioned in this paragraph? On March 3, Dr. Alice Moreau met Prof. Karim Haddad in Lyon, and they agreed to publish by June 15."}
+{"id": "w35", "task": "summarize_extract", "text": "What are the action items from these notes: Sam to send the budget by Friday. Lena will book the venue. We still need a decision on catering."}
+{"id": "w36", "task": "summarize_extract", "text": "Give me a quick summary of the book Sapiens."}
+{"id": "w37", "task": "summarize_extract", "text": "extract the product names and prices from this list: Laptop X1 - $899, Phone Z - $499, Tablet Q - $329"}
+{"id": "w38", "task": "summarize_extract", "text": "Give me the key takeaways from this meeting: we agreed to launch in May, marketing needs two more designers, and the budget is capped at 50k."}
+{"id": "w39", "task": "summarize_extract", "text": "summarize this in one paragraph: The study followed 2,000 adults for ten years and found that regular walking was linked to a lower risk of heart disease, even among people who walked fewer than 5,000 steps a day."}
+{"id": "w40", "task": "writing_brainstorm", "text": "write a short story about a robot who wants to become a chef"}
+{"id": "w41", "task": "writing_brainstorm", "text": "Give me 10 name ideas for a podcast about personal finance"}
+{"id": "w42", "task": "writing_brainstorm", "text": "brainstorm some fun team-building activities for a remote team"}
+{"id": "w43", "task": "writing_brainstorm", "text": "Write a cover letter for a junior data analyst position"}
+{"id": "w44", "task": "writing_brainstorm", "text": "Compose a haiku about autumn rain"}
+{"id": "w45", "task": "writing_brainstorm", "text": "I need a catchy slogan for my vegan bakery"}
+{"id": "w46", "task": "writing_brainstorm", "text": "Write a speech for my sister's wedding, she loves hiking and bad puns"}
+{"id": "w47", "task": "writing_brainstorm", "text": "What are some creative birthday gift ideas for a 10 year old who likes science?"}
+{"id": "w48", "task": "writing_brainstorm", "text": "Draft a LinkedIn post announcing that I just got promoted"}
+{"id": "w49", "task": "writing_brainstorm", "text": "write song lyrics about missing home"}
+{"id": "w50", "task": "factual_qa", "text": "What is the capital of Canada?"}
+{"id": "w51", "task": "factual_qa", "text": "Who invented the telephone?"}
+{"id": "w52", "task": "factual_qa", "text": "how long does it take light from the sun to reach earth"}
+{"id": "w53", "task": "factual_qa", "text": "What causes the seasons on Earth?"}
+{"id": "w54", "task": "factual_qa", "text": "When did the Ottoman Empire end?"}
+{"id": "w55", "task": "factual_qa", "text": "Why is the sky blue?"}
+{"id": "w56", "task": "factual_qa", "text": "how many bones are in the human body"}
+{"id": "w57", "task": "factual_qa", "text": "What's the difference between a virus and a bacterium?"}
+{"id": "w58", "task": "factual_qa", "text": "What is the largest desert in the world?"}
+{"id": "w59", "task": "factual_qa", "text": "Who won the FIFA World Cup in 2010?"}

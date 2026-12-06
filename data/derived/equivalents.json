@@ -1,0 +1,115 @@
+{
+ "source": "master_environmental_dataset.csv, equivalence columns (1B-prompt scale), latest snapshot",
+ "snapshot_date": "2026-11-18",
+ "to_base_unit": {
+  "co2_g": 1e-06,
+  "energy_wh": 1e-06,
+  "water_ml": 1e-06,
+  "note": "g -> tCO2e, Wh -> MWh, mL -> kL"
+ },
+ "factors": {
+  "atlantic_flights": {
+   "dataset_column": "Atlantic Flight Equiv. – 1B Prompts (TonsCO2e)",
+   "base_column": "Carbon Emissions of 1 Billion Prompts (TonsCO2e)",
+   "measure": "co2",
+   "base_unit": "tCO2e",
+   "per_base_unit": 0.001984126984126984,
+   "base_units_per_equivalent": 504.0,
+   "history": [
+    {
+     "factor": 0.01666667,
+     "from": "2025-09-10",
+     "to": "2025-11-23",
+     "rows": 13504
+    },
+    {
+     "factor": 0.00198413,
+     "from": "2025-11-25",
+     "to": "2026-11-18",
+     "rows": 46417
+    }
+   ]
+  },
+  "gasoline_cars": {
+   "dataset_column": "Gasoline Car Equiv. – 1B Prompts (TonsCO2e)",
+   "base_column": "Carbon Emissions of 1 Billion Prompts (TonsCO2e)",
+   "measure": "co2",
+   "base_unit": "tCO2e",
+   "per_base_unit": 0.2173913043478261,
+   "base_units_per_equivalent": 4.6,
+   "history": [
+    {
+     "factor": 0.2173913,
+     "from": "2025-09-10",
+     "to": "2026-11-18",
+     "rows": 59921
+    }
+   ]
+  },
+  "household_energy": {
+   "dataset_column": "Household Energy Equiv. – 1B Prompts (MWh)",
+   "base_column": "Energy Consumption of 1 Billion Prompts (MWh)",
+   "measure": "energy",
+   "base_unit": "MWh",
+   "per_base_unit": 0.9132420091324202,
+   "base_units_per_equivalent": 1.095,
+   "history": [
+    {
+     "factor": 0.91324201,
+     "from": "2025-09-10",
+     "to": "2026-11-18",
+     "rows": 59921
+    }
+   ]
+  },
+  "university_energy": {
+   "dataset_column": "University Energy Equiv. – 1B Prompts (MWh)",
+   "base_column": "Energy Consumption of 1 Billion Prompts (MWh)",
+   "measure": "energy",
+   "base_unit": "MWh",
+   "per_base_unit": 0.0008319467554076539,
+   "base_units_per_equivalent": 1202.0,
+   "history": [
+    {
+     "factor": 0.00083195,
+     "from": "2025-09-10",
+     "to": "2026-11-18",
+     "rows": 59921
+    }
+   ]
+  },
+  "olympic_pools": {
+   "dataset_column": "Olympic Swimming Pools Equiv. – 1B Prompts (kL)",
+   "base_column": "Water Consumption of 1 Billion Prompts (Kiloliter)",
+   "measure": "water",
+   "base_unit": "kL",
+   "per_base_unit": 0.0004,
+   "base_units_per_equivalent": 2500.0,
+   "history": [
+    {
+     "factor": 0.0004,
+     "from": "2025-09-10",
+     "to": "2026-11-18",
+     "rows": 59921
+    }
+   ]
+  },
+  "people_drinking_water": {
+   "dataset_column": "People Annual Drinking Water Equiv. – 1B Prompts (kL)",
+   "base_column": "Water Consumption of 1 Billion Prompts (Kiloliter)",
+   "measure": "water",
+   "base_unit": "kL",
+   "per_base_unit": 0.8333333333333334,
+   "base_units_per_equivalent": 1.2,
+   "history": [
+    {
+     "factor": 0.83333333,
+     "from": "2025-09-10",
+     "to": "2026-11-18",
+     "rows": 59921
+    }
+   ]
+  }
+ },
+ "note": "The dataset labels the flight and car columns 'TonsCO2e' but they are counts of equivalents: value = tCO2e x factor. We only apply the dataset's own factors; we do not interpret the units further."
+}

@@ -1,0 +1,125 @@
+{
+ "dataset_unit": {
+  "rows": 59921,
+  "unique_day_rows": 42400,
+  "unique_days": 230,
+  "models": 82,
+  "active_models": 65
+ },
+ "formula_check": {
+  "median_ratio_point": 0.9834519688843093,
+  "iqr_point": [
+   0.9376486072963068,
+   1.0040526443767641
+  ],
+  "median_ratio_percentile_average": 1.0043726189118387,
+  "iqr_percentile_average": [
+   1.0000000000000002,
+   1.0174410950931003
+  ],
+  "carbon_identity_share": 1.0,
+  "n_rows": 42400
+ },
+ "skill_imputer": {
+  "models": 65,
+  "complete_models": 44,
+  "missing_cells": 79,
+  "models_with_missing": 21,
+  "mae_random15": [
+   {
+    "method": "column mean",
+    "mae": 15.85,
+    "sd": 1.38
+   },
+   {
+    "method": "model mean",
+    "mae": 19.03,
+    "sd": 1.59
+   },
+   {
+    "method": "two-way additive",
+    "mae": 10.91,
+    "sd": 0.94
+   },
+   {
+    "method": "KNN (k=5)",
+    "mae": 6.3,
+    "sd": 0.75
+   },
+   {
+    "method": "iterative + BayesianRidge",
+    "mae": 6.47,
+    "sd": 1.24
+   }
+  ],
+  "mae_leave_one_cell_out": {
+   "two-way additive": 10.38,
+   "KNN (k=5)": 6.01,
+   "iterative + BayesianRidge": 5.33
+  }
+ },
+ "grouping": {
+  "n_models": 51,
+  "silhouette_by_k": {
+   "2": 0.436,
+   "3": 0.42,
+   "4": 0.388,
+   "5": 0.372,
+   "6": 0.37,
+   "7": 0.36
+  },
+  "best_k": 2,
+  "stability_k2": [
+   1.0,
+   0.58
+  ],
+  "stability_k4": [
+   0.82,
+   0.5
+  ],
+  "ari_k2_vs_reasoning_label": 0.64,
+  "crosstab": {
+   "false": {
+    "Instant-type": 25,
+    "Thinking-type": 5
+   },
+   "true": {
+    "Instant-type": 0,
+    "Thinking-type": 21
+   }
+  }
+ },
+ "greener_finder": {
+  "pairs": 455,
+  "coverage": 0.844,
+  "median_top_saving": 0.639,
+  "share_estimated": 0.206,
+  "min_saving_rule": 0.3,
+  "min_quality_rule": 0.95
+ },
+ "honest_checks": {
+  "leakage_r2_random_rows": 0.89,
+  "r2_unseen_models": 0.69,
+  "unseen_models_median_error_ml": 0.43,
+  "unseen_models_median_error_baseline": 0.52,
+  "n_rows": 40477,
+  "n_models": 82
+ },
+ "thinking": {
+  "instant_vs_thinking_retention_gpt5": {
+   "coding": 0.856,
+   "math": 0.348,
+   "science_reasoning": 0.798,
+   "knowledge": 0.718,
+   "instruction_following": 0.648,
+   "long_context": 0.342,
+   "agentic_tools": 0.77
+  },
+  "co2_top_vs_lowest_level": {
+   "GPT-5": 6.8,
+   "GPT-5 mini": 9.2,
+   "GPT-5 nano": 13.1
+  }
+ },
+ "wording": "One validated ML model on the dataset (skill imputer); an unsupervised grouping that recovers reasoning vs instant models; a similarity search; the validated physical model; a documented negative result. No regression R² claims."
+}

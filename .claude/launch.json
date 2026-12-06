@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ecolabel-engine",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "engine.api:app",
+        "--port",
+        "8000"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "ecolabel-demo-db",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-c",
+        "import os; os.environ['ECOLABEL_DB'] = os.path.abspath('engine/demo.db'); import uvicorn; uvicorn.run('engine.api:app', port=8001)"
+      ],
+      "port": 8001
+    }
+  ]
+}

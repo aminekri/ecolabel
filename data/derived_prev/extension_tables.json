@@ -1,0 +1,395 @@
+{
+ "per_second": {
+  "chatgpt": {
+   "energy_wh": 0.20269,
+   "co2_g": 0.06891,
+   "water_ml": 0.93599
+  },
+  "deepseek": {
+   "energy_wh": 0.22983,
+   "co2_g": 0.1379,
+   "water_ml": 1.59985
+  },
+  "claude": {
+   "energy_wh": 0.20631,
+   "co2_g": 0.06189,
+   "water_ml": 1.08887
+  }
+ },
+ "thresholds": {
+  "co2_g": [
+   0.257,
+   0.704,
+   1.336,
+   2.438
+  ],
+  "water_ml": [
+   3.17,
+   9.36,
+   19.5,
+   38.07
+  ]
+ },
+ "site_reference": {
+  "chatgpt|no_thinking": {
+   "Short": {
+    "ttft_s": 1.36,
+    "tok_s": 74.0,
+    "seconds": 5.7,
+    "seconds_range": [
+     4.8,
+     6.2
+    ],
+    "co2_g": 0.393,
+    "water_ml": 5.34,
+    "grade": "B",
+    "grade_range": [
+     "B",
+     "B"
+    ]
+   },
+   "Medium": {
+    "ttft_s": 0.83,
+    "tok_s": 71.0,
+    "seconds": 16.1,
+    "seconds_range": [
+     13.1,
+     17.9
+    ],
+    "co2_g": 1.112,
+    "water_ml": 15.1,
+    "grade": "C",
+    "grade_range": [
+     "C",
+     "C"
+    ]
+   },
+   "Long": {
+    "ttft_s": 1.22,
+    "tok_s": 80.0,
+    "seconds": 22.1,
+    "seconds_range": [
+     17.7,
+     25.2
+    ],
+    "co2_g": 1.525,
+    "water_ml": 20.72,
+    "grade": "D",
+    "grade_range": [
+     "C",
+     "D"
+    ]
+   }
+  },
+  "chatgpt|thinking": {
+   "Short": {
+    "ttft_s": 36.53,
+    "tok_s": 94.0,
+    "seconds": 43.0,
+    "seconds_range": [
+     29.1,
+     44.6
+    ],
+    "co2_g": 2.963,
+    "water_ml": 40.25,
+    "grade": "E",
+    "grade_range": [
+     "D",
+     "E"
+    ]
+   },
+   "Medium": {
+    "ttft_s": 46.22,
+    "tok_s": 77.0,
+    "seconds": 55.3,
+    "seconds_range": [
+     37.8,
+     68.8
+    ],
+    "co2_g": 3.813,
+    "water_ml": 51.79,
+    "grade": "E",
+    "grade_range": [
+     "E",
+     "E"
+    ]
+   },
+   "Long": {
+    "ttft_s": 31.92,
+    "tok_s": 81.0,
+    "seconds": 71.9,
+    "seconds_range": [
+     35.3,
+     82.1
+    ],
+    "co2_g": 4.958,
+    "water_ml": 67.34,
+    "grade": "E",
+    "grade_range": [
+     "D",
+     "E"
+    ]
+   }
+  },
+  "chatgpt|thinking_extended": {
+   "Short": {
+    "ttft_s": 84.61,
+    "tok_s": 86.0,
+    "seconds": 90.6,
+    "seconds_range": [
+     70.8,
+     115.9
+    ],
+    "co2_g": 6.246,
+    "water_ml": 84.84,
+    "grade": "E",
+    "grade_range": [
+     "E",
+     "E"
+    ]
+   },
+   "Medium": {
+    "ttft_s": 97.32,
+    "tok_s": 93.0,
+    "seconds": 108.4,
+    "seconds_range": [
+     73.2,
+     128.0
+    ],
+    "co2_g": 7.472,
+    "water_ml": 101.49,
+    "grade": "E",
+    "grade_range": [
+     "E",
+     "E"
+    ]
+   },
+   "Long": {
+    "ttft_s": 76.33,
+    "tok_s": 94.0,
+    "seconds": 108.5,
+    "seconds_range": [
+     63.8,
+     129.3
+    ],
+    "co2_g": 7.479,
+    "water_ml": 101.57,
+    "grade": "E",
+    "grade_range": [
+     "E",
+     "E"
+    ]
+   }
+  },
+  "deepseek|no_thinking": {
+   "Short": {
+    "ttft_s": 1.79,
+    "tok_s": 39.0,
+    "seconds": 10.0,
+    "seconds_range": [
+     8.4,
+     11.1
+    ],
+    "co2_g": 1.373,
+    "water_ml": 15.92,
+    "grade": "D",
+    "grade_range": [
+     "C",
+     "D"
+    ]
+   },
+   "Medium": {
+    "ttft_s": 1.31,
+    "tok_s": 39.0,
+    "seconds": 28.0,
+    "seconds_range": [
+     23.9,
+     31.9
+    ],
+    "co2_g": 3.858,
+    "water_ml": 44.75,
+    "grade": "E",
+    "grade_range": [
+     "E",
+     "E"
+    ]
+   },
+   "Long": {
+    "ttft_s": 1.85,
+    "tok_s": 37.5,
+    "seconds": 42.1,
+    "seconds_range": [
+     34.1,
+     47.4
+    ],
+    "co2_g": 5.8,
+    "water_ml": 67.28,
+    "grade": "E",
+    "grade_range": [
+     "E",
+     "E"
+    ]
+   }
+  },
+  "deepseek|thinking": {
+   "Short": {
+    "ttft_s": 53.71,
+    "tok_s": 38.0,
+    "seconds": 61.7,
+    "seconds_range": [
+     34.6,
+     89.0
+    ],
+    "co2_g": 8.515,
+    "water_ml": 98.79,
+    "grade": "E",
+    "grade_range": [
+     "E",
+     "E"
+    ]
+   },
+   "Medium": {
+    "ttft_s": 56.29,
+    "tok_s": 36.0,
+    "seconds": 85.0,
+    "seconds_range": [
+     50.9,
+     115.3
+    ],
+    "co2_g": 11.716,
+    "water_ml": 135.92,
+    "grade": "E",
+    "grade_range": [
+     "E",
+     "E"
+    ]
+   },
+   "Long": {
+    "ttft_s": 56.74,
+    "tok_s": 36.0,
+    "seconds": 97.1,
+    "seconds_range": [
+     63.7,
+     129.9
+    ],
+    "co2_g": 13.387,
+    "water_ml": 155.31,
+    "grade": "E",
+    "grade_range": [
+     "E",
+     "E"
+    ]
+   }
+  },
+  "claude|no_thinking": {
+   "Short": {
+    "ttft_s": 9.3,
+    "tok_s": 44.0,
+    "seconds": 18.3,
+    "seconds_range": [
+     12.5,
+     22.0
+    ],
+    "co2_g": 1.13,
+    "water_ml": 19.89,
+    "grade": "D",
+    "grade_range": [
+     "C",
+     "D"
+    ]
+   },
+   "Medium": {
+    "ttft_s": 9.0,
+    "tok_s": 50.0,
+    "seconds": 31.1,
+    "seconds_range": [
+     21.2,
+     36.3
+    ],
+    "co2_g": 1.926,
+    "water_ml": 33.89,
+    "grade": "D",
+    "grade_range": [
+     "D",
+     "E"
+    ]
+   },
+   "Long": {
+    "ttft_s": 9.91,
+    "tok_s": 42.0,
+    "seconds": 48.2,
+    "seconds_range": [
+     35.8,
+     54.8
+    ],
+    "co2_g": 2.986,
+    "water_ml": 52.53,
+    "grade": "E",
+    "grade_range": [
+     "E",
+     "E"
+    ]
+   }
+  }
+ },
+ "writing_s_per_token": {
+  "chatgpt|no_thinking": {
+   "Short": 0.01351,
+   "Medium": 0.01408,
+   "Long": 0.0125
+  },
+  "chatgpt|thinking": {
+   "Short": 0.01064,
+   "Medium": 0.01299,
+   "Long": 0.01235
+  },
+  "chatgpt|thinking_extended": {
+   "Short": 0.01163,
+   "Medium": 0.01075,
+   "Long": 0.01064
+  },
+  "deepseek|no_thinking": {
+   "Short": 0.02564,
+   "Medium": 0.02564,
+   "Long": 0.02667
+  },
+  "deepseek|thinking": {
+   "Short": 0.02632,
+   "Medium": 0.02778,
+   "Long": 0.02778
+  },
+  "claude|no_thinking": {
+   "Short": 0.02273,
+   "Medium": 0.02,
+   "Long": 0.02381
+  }
+ },
+ "output_tokens": {
+  "Short": 300,
+  "Medium": 1000,
+  "Long": 1500
+ },
+ "policy": {
+  "math": "thinking",
+  "code": "thinking_if_cues",
+  "factual_hard": "thinking",
+  "factual_simple": "instant",
+  "rewrite_translate": "instant",
+  "summarize_extract": "instant",
+  "writing_brainstorm": "instant"
+ },
+ "policy_evidence": {
+  "math": "AIME 2025: Instant keeps 35% of Thinking's score",
+  "code": "Coding: Instant keeps 86%; Thinking for long code, errors, algorithms",
+  "factual_hard": "GPQA: Instant keeps 80%; Omniscience accuracy: 72%",
+  "factual_simple": "No dataset benchmark for simple questions → validated by our evaluation",
+  "rewrite_translate": "No dataset benchmark → validated by our evaluation",
+  "summarize_extract": "No dataset benchmark → validated by our evaluation",
+  "writing_brainstorm": "No dataset benchmark → validated by our evaluation"
+ },
+ "rules": {
+  "tip_min_confidence": 0.7,
+  "length_tip_min_saving": 0.1,
+  "greener_min_saving": 0.3
+ }
+}

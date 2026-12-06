@@ -1,0 +1,1113 @@
+{
+ "reference_family": "GPT-6.1 Terra",
+ "instant_level": "non-reasoning",
+ "thinking_level": "xhigh",
+ "families": {
+  "Claude Fable 5.1": [
+   {
+    "level": "low",
+    "coding": 31.6,
+    "math_physics": 49.8,
+    "science_reasoning": 29.2,
+    "knowledge": 58.8,
+    "document_reasoning": 28.0,
+    "long_context": 82.2,
+    "agentic_tools": 52.1,
+    "co2_g_medium": 1.246
+   },
+   {
+    "level": "medium",
+    "coding": 36.9,
+    "math_physics": 58.8,
+    "science_reasoning": 37.0,
+    "knowledge": 62.8,
+    "document_reasoning": 26.9,
+    "long_context": 84.8,
+    "agentic_tools": 54.8,
+    "co2_g_medium": 1.347
+   },
+   {
+    "level": "high",
+    "coding": 41.1,
+    "math_physics": 62.0,
+    "science_reasoning": 45.0,
+    "knowledge": 64.8,
+    "document_reasoning": 26.9,
+    "long_context": 83.8,
+    "agentic_tools": 55.2,
+    "co2_g_medium": 1.764
+   },
+   {
+    "level": "xhigh",
+    "coding": 45.4,
+    "math_physics": 60.0,
+    "science_reasoning": 49.6,
+    "knowledge": 67.1,
+    "document_reasoning": 26.1,
+    "long_context": 83.0,
+    "agentic_tools": 57.9,
+    "co2_g_medium": 4.827
+   },
+   {
+    "level": "max",
+    "coding": 41.9,
+    "math_physics": 52.8,
+    "science_reasoning": 51.6,
+    "knowledge": 68.2,
+    "document_reasoning": 26.1,
+    "long_context": 85.2,
+    "agentic_tools": 59.2,
+    "co2_g_medium": 12.016
+   }
+  ],
+  "Claude Fable 5.2": [
+   {
+    "level": "low",
+    "coding": 46.4,
+    "math_physics": 60.0,
+    "science_reasoning": 57.3,
+    "knowledge": 76.3,
+    "document_reasoning": 26.8,
+    "long_context": 80.0,
+    "agentic_tools": 68.0,
+    "co2_g_medium": 1.092
+   },
+   {
+    "level": "medium",
+    "coding": 48.2,
+    "math_physics": 61.5,
+    "science_reasoning": 63.4,
+    "knowledge": 77.0,
+    "document_reasoning": 23.8,
+    "long_context": 80.0,
+    "agentic_tools": 68.8,
+    "co2_g_medium": 1.271
+   },
+   {
+    "level": "high",
+    "coding": 54.4,
+    "math_physics": 73.0,
+    "science_reasoning": 71.9,
+    "knowledge": 77.2,
+    "document_reasoning": 21.8,
+    "long_context": 83.3,
+    "agentic_tools": 71.4,
+    "co2_g_medium": 2.193
+   },
+   {
+    "level": "xhigh",
+    "coding": 54.6,
+    "math_physics": 73.5,
+    "science_reasoning": 71.7,
+    "knowledge": 78.0,
+    "document_reasoning": 21.4,
+    "long_context": 82.7,
+    "agentic_tools": 74.2,
+    "co2_g_medium": 4.664
+   },
+   {
+    "level": "max",
+    "coding": 54.2,
+    "math_physics": 76.5,
+    "science_reasoning": 76.8,
+    "knowledge": 79.1,
+    "document_reasoning": 24.2,
+    "long_context": 83.3,
+    "agentic_tools": 76.4,
+    "co2_g_medium": 14.905
+   }
+  ],
+  "Claude Haiku 5.5": [
+   {
+    "level": "low",
+    "coding": 10.3,
+    "math_physics": 21.5,
+    "science_reasoning": 8.0,
+    "knowledge": 30.4,
+    "document_reasoning": 11.2,
+    "long_context": 72.0,
+    "agentic_tools": 22.9,
+    "co2_g_medium": 0.686
+   },
+   {
+    "level": "medium",
+    "coding": 15.6,
+    "math_physics": 30.5,
+    "science_reasoning": 12.0,
+    "knowledge": 31.7,
+    "document_reasoning": 15.2,
+    "long_context": 77.3,
+    "agentic_tools": 28.6,
+    "co2_g_medium": 0.892
+   },
+   {
+    "level": "high",
+    "coding": 22.4,
+    "math_physics": 45.0,
+    "science_reasoning": 16.8,
+    "knowledge": 31.8,
+    "document_reasoning": 17.2,
+    "long_context": 77.3,
+    "agentic_tools": 33.7,
+    "co2_g_medium": 1.498
+   },
+   {
+    "level": "xhigh",
+    "coding": 29.6,
+    "math_physics": 47.5,
+    "science_reasoning": 23.5,
+    "knowledge": 33.8,
+    "document_reasoning": 18.2,
+    "long_context": 78.3,
+    "agentic_tools": 36.0,
+    "co2_g_medium": 3.199
+   },
+   {
+    "level": "max",
+    "coding": 33.8,
+    "math_physics": 43.5,
+    "science_reasoning": 24.8,
+    "knowledge": 34.7,
+    "document_reasoning": 20.8,
+    "long_context": 82.7,
+    "agentic_tools": 35.4,
+    "co2_g_medium": 11.561
+   }
+  ],
+  "Claude Opus 5.5": [
+   {
+    "level": "low",
+    "coding": 23.6,
+    "math_physics": 36.0,
+    "science_reasoning": 33.0,
+    "knowledge": 63.3,
+    "document_reasoning": 25.6,
+    "long_context": 80.7,
+    "agentic_tools": 52.9,
+    "co2_g_medium": 0.906
+   },
+   {
+    "level": "medium",
+    "coding": 42.8,
+    "math_physics": 54.0,
+    "science_reasoning": 47.3,
+    "knowledge": 63.9,
+    "document_reasoning": 25.6,
+    "long_context": 84.3,
+    "agentic_tools": 61.2,
+    "co2_g_medium": 1.47
+   },
+   {
+    "level": "high",
+    "coding": 46.2,
+    "math_physics": 59.5,
+    "science_reasoning": 52.3,
+    "knowledge": 64.8,
+    "document_reasoning": 28.8,
+    "long_context": 82.7,
+    "agentic_tools": 63.2,
+    "co2_g_medium": 2.053
+   },
+   {
+    "level": "xhigh",
+    "coding": 51.7,
+    "math_physics": 67.5,
+    "science_reasoning": 63.0,
+    "knowledge": 65.5,
+    "document_reasoning": 26.6,
+    "long_context": 84.7,
+    "agentic_tools": 65.0,
+    "co2_g_medium": 5.185
+   },
+   {
+    "level": "max",
+    "coding": 53.0,
+    "math_physics": 68.0,
+    "science_reasoning": 63.4,
+    "knowledge": 65.5,
+    "document_reasoning": 26.2,
+    "long_context": 84.7,
+    "agentic_tools": 69.5,
+    "co2_g_medium": 22.406
+   }
+  ],
+  "Claude Sonnet 5.5": [
+   {
+    "level": "low",
+    "coding": 13.9,
+    "math_physics": 26.0,
+    "science_reasoning": 15.6,
+    "knowledge": 46.0,
+    "document_reasoning": 16.0,
+    "long_context": 76.0,
+    "agentic_tools": 49.4,
+    "co2_g_medium": 0.622
+   },
+   {
+    "level": "medium",
+    "coding": 20.4,
+    "math_physics": 33.5,
+    "science_reasoning": 20.0,
+    "knowledge": 45.8,
+    "document_reasoning": 20.2,
+    "long_context": 76.3,
+    "agentic_tools": 54.9,
+    "co2_g_medium": 0.752
+   },
+   {
+    "level": "high",
+    "coding": 34.8,
+    "math_physics": 51.5,
+    "science_reasoning": 34.0,
+    "knowledge": 50.3,
+    "document_reasoning": 25.2,
+    "long_context": 78.0,
+    "agentic_tools": 59.4,
+    "co2_g_medium": 1.082
+   },
+   {
+    "level": "xhigh",
+    "coding": 46.4,
+    "math_physics": 57.5,
+    "science_reasoning": 48.2,
+    "knowledge": 50.9,
+    "document_reasoning": 24.6,
+    "long_context": 79.7,
+    "agentic_tools": 65.5,
+    "co2_g_medium": 2.206
+   },
+   {
+    "level": "max",
+    "coding": 52.6,
+    "math_physics": 59.0,
+    "science_reasoning": 53.3,
+    "knowledge": 51.5,
+    "document_reasoning": 25.8,
+    "long_context": 82.7,
+    "agentic_tools": 71.8,
+    "co2_g_medium": 16.32
+   }
+  ],
+  "DeepSeek V4 Pro 0813": [
+   {
+    "level": "non-reasoning",
+    "coding": 5.9,
+    "math_physics": 8.5,
+    "science_reasoning": 3.6,
+    "knowledge": 38.6,
+    "document_reasoning": 3.6,
+    "long_context": 50.7,
+    "agentic_tools": 34.9,
+    "co2_g_medium": 2.143
+   },
+   {
+    "level": "high",
+    "coding": 11.4,
+    "math_physics": 28.5,
+    "science_reasoning": 11.2,
+    "knowledge": 45.1,
+    "document_reasoning": 10.4,
+    "long_context": 79.3,
+    "agentic_tools": 46.2,
+    "co2_g_medium": 9.499
+   },
+   {
+    "level": "max",
+    "coding": 15.6,
+    "math_physics": 23.5,
+    "science_reasoning": 12.6,
+    "knowledge": 45.2,
+    "document_reasoning": 11.4,
+    "long_context": 80.3,
+    "agentic_tools": 56.7,
+    "co2_g_medium": 10.742
+   }
+  ],
+  "DeepSeek V4.1 Flash 1017": [
+   {
+    "level": "non-reasoning",
+    "coding": 7.6,
+    "math_physics": 1.0,
+    "science_reasoning": 4.8,
+    "knowledge": 21.9,
+    "document_reasoning": 4.4,
+    "long_context": 57.3,
+    "agentic_tools": 48.8,
+    "co2_g_medium": 1.015
+   },
+   {
+    "level": "high",
+    "coding": 22.8,
+    "math_physics": 27.5,
+    "science_reasoning": 15.6,
+    "knowledge": 38.9,
+    "document_reasoning": 14.2,
+    "long_context": null,
+    "agentic_tools": 68.5,
+    "co2_g_medium": 3.641
+   },
+   {
+    "level": "max",
+    "coding": 31.2,
+    "math_physics": 25.0,
+    "science_reasoning": 19.1,
+    "knowledge": 39.6,
+    "document_reasoning": 17.2,
+    "long_context": 82.7,
+    "agentic_tools": 66.6,
+    "co2_g_medium": 6.914
+   }
+  ],
+  "GPT-6 Astra": [
+   {
+    "level": "low",
+    "coding": 34.0,
+    "math_physics": 63.0,
+    "science_reasoning": 41.1,
+    "knowledge": 58.6,
+    "document_reasoning": 30.4,
+    "long_context": 80.0,
+    "agentic_tools": 59.1,
+    "co2_g_medium": 1.642
+   },
+   {
+    "level": "medium",
+    "coding": 43.0,
+    "math_physics": 72.0,
+    "science_reasoning": 53.0,
+    "knowledge": 59.6,
+    "document_reasoning": 30.4,
+    "long_context": 79.7,
+    "agentic_tools": 64.6,
+    "co2_g_medium": 1.968
+   },
+   {
+    "level": "high",
+    "coding": 47.0,
+    "math_physics": 71.5,
+    "science_reasoning": 59.4,
+    "knowledge": 61.1,
+    "document_reasoning": 31.0,
+    "long_context": 80.0,
+    "agentic_tools": 66.6,
+    "co2_g_medium": 5.995
+   },
+   {
+    "level": "xhigh",
+    "coding": 50.5,
+    "math_physics": 71.0,
+    "science_reasoning": 58.2,
+    "knowledge": 61.0,
+    "document_reasoning": 32.2,
+    "long_context": 80.0,
+    "agentic_tools": 67.2,
+    "co2_g_medium": 11.067
+   },
+   {
+    "level": "max",
+    "coding": 50.8,
+    "math_physics": 70.5,
+    "science_reasoning": 63.6,
+    "knowledge": 61.6,
+    "document_reasoning": 31.0,
+    "long_context": 80.7,
+    "agentic_tools": 68.5,
+    "co2_g_medium": 19.519
+   }
+  ],
+  "GPT-6 Luna": [
+   {
+    "level": "non-reasoning",
+    "coding": 1.6,
+    "math_physics": 5.0,
+    "science_reasoning": 3.6,
+    "knowledge": 30.1,
+    "document_reasoning": 5.8,
+    "long_context": 39.7,
+    "agentic_tools": 9.1,
+    "co2_g_medium": 0.863
+   },
+   {
+    "level": "low",
+    "coding": 1.1,
+    "math_physics": 9.5,
+    "science_reasoning": 5.6,
+    "knowledge": 36.1,
+    "document_reasoning": 9.0,
+    "long_context": 74.0,
+    "agentic_tools": 12.0,
+    "co2_g_medium": 0.937
+   },
+   {
+    "level": "medium",
+    "coding": 7.6,
+    "math_physics": 27.5,
+    "science_reasoning": 8.2,
+    "knowledge": 38.7,
+    "document_reasoning": 13.8,
+    "long_context": 78.3,
+    "agentic_tools": 40.5,
+    "co2_g_medium": 1.07
+   },
+   {
+    "level": "high",
+    "coding": 11.6,
+    "math_physics": 31.0,
+    "science_reasoning": 9.2,
+    "knowledge": 39.0,
+    "document_reasoning": 18.2,
+    "long_context": 79.3,
+    "agentic_tools": 47.8,
+    "co2_g_medium": 1.434
+   },
+   {
+    "level": "xhigh",
+    "coding": 13.2,
+    "math_physics": 37.0,
+    "science_reasoning": 12.0,
+    "knowledge": 38.6,
+    "document_reasoning": 18.6,
+    "long_context": 80.0,
+    "agentic_tools": 47.8,
+    "co2_g_medium": 1.804
+   },
+   {
+    "level": "max",
+    "coding": 18.9,
+    "math_physics": 42.5,
+    "science_reasoning": 15.4,
+    "knowledge": 39.6,
+    "document_reasoning": 22.8,
+    "long_context": 83.3,
+    "agentic_tools": 53.2,
+    "co2_g_medium": 5.099
+   }
+  ],
+  "GPT-6.1 Sol": [
+   {
+    "level": "low",
+    "coding": 25.5,
+    "math_physics": 62.5,
+    "science_reasoning": 24.6,
+    "knowledge": 58.6,
+    "document_reasoning": 27.0,
+    "long_context": 84.0,
+    "agentic_tools": 52.6,
+    "co2_g_medium": 1.506
+   },
+   {
+    "level": "medium",
+    "coding": 40.7,
+    "math_physics": 67.0,
+    "science_reasoning": 41.6,
+    "knowledge": 59.6,
+    "document_reasoning": 30.0,
+    "long_context": 83.3,
+    "agentic_tools": 62.6,
+    "co2_g_medium": 1.736
+   },
+   {
+    "level": "high",
+    "coding": 44.1,
+    "math_physics": 68.5,
+    "science_reasoning": 49.0,
+    "knowledge": 60.4,
+    "document_reasoning": 32.0,
+    "long_context": 82.3,
+    "agentic_tools": 64.5,
+    "co2_g_medium": 4.986
+   },
+   {
+    "level": "xhigh",
+    "coding": 46.2,
+    "math_physics": 69.5,
+    "science_reasoning": 53.2,
+    "knowledge": 61.1,
+    "document_reasoning": 31.8,
+    "long_context": 79.7,
+    "agentic_tools": 66.6,
+    "co2_g_medium": 9.546
+   },
+   {
+    "level": "max",
+    "coding": 48.4,
+    "math_physics": 69.5,
+    "science_reasoning": 58.4,
+    "knowledge": 61.8,
+    "document_reasoning": 31.0,
+    "long_context": 83.0,
+    "agentic_tools": 64.9,
+    "co2_g_medium": 17.86
+   }
+  ],
+  "GPT-6.1 Terra": [
+   {
+    "level": "non-reasoning",
+    "coding": 30.1,
+    "math_physics": 33.5,
+    "science_reasoning": 19.4,
+    "knowledge": 40.7,
+    "document_reasoning": 23.2,
+    "long_context": 67.7,
+    "agentic_tools": 51.0,
+    "co2_g_medium": 1.26
+   },
+   {
+    "level": "low",
+    "coding": 19.8,
+    "math_physics": 50.5,
+    "science_reasoning": 16.2,
+    "knowledge": 45.6,
+    "document_reasoning": 25.6,
+    "long_context": 81.0,
+    "agentic_tools": 56.2,
+    "co2_g_medium": 1.321
+   },
+   {
+    "level": "medium",
+    "coding": 33.4,
+    "math_physics": 56.5,
+    "science_reasoning": 28.0,
+    "knowledge": 47.4,
+    "document_reasoning": 28.4,
+    "long_context": 80.7,
+    "agentic_tools": 57.8,
+    "co2_g_medium": 1.455
+   },
+   {
+    "level": "high",
+    "coding": 39.7,
+    "math_physics": 61.5,
+    "science_reasoning": 34.3,
+    "knowledge": 47.3,
+    "document_reasoning": 28.0,
+    "long_context": 82.3,
+    "agentic_tools": 58.5,
+    "co2_g_medium": 1.912
+   },
+   {
+    "level": "xhigh",
+    "coding": 41.7,
+    "math_physics": 60.5,
+    "science_reasoning": 42.1,
+    "knowledge": 48.0,
+    "document_reasoning": 26.6,
+    "long_context": 81.7,
+    "agentic_tools": 59.9,
+    "co2_g_medium": 3.417
+   },
+   {
+    "level": "max",
+    "coding": 49.0,
+    "math_physics": 68.0,
+    "science_reasoning": 52.4,
+    "knowledge": 47.6,
+    "document_reasoning": 28.6,
+    "long_context": 82.7,
+    "agentic_tools": 60.2,
+    "co2_g_medium": 12.898
+   }
+  ],
+  "GPT-6.2 Astra": [
+   {
+    "level": "low",
+    "coding": 41.8,
+    "math_physics": 61.0,
+    "science_reasoning": 49.4,
+    "knowledge": 60.6,
+    "document_reasoning": 28.0,
+    "long_context": null,
+    "agentic_tools": 68.6,
+    "co2_g_medium": 1.923
+   },
+   {
+    "level": "medium",
+    "coding": 52.6,
+    "math_physics": 67.5,
+    "science_reasoning": 65.4,
+    "knowledge": 64.2,
+    "document_reasoning": 28.4,
+    "long_context": null,
+    "agentic_tools": 72.8,
+    "co2_g_medium": 1.875
+   },
+   {
+    "level": "high",
+    "coding": 53.6,
+    "math_physics": 71.5,
+    "science_reasoning": 70.6,
+    "knowledge": 66.3,
+    "document_reasoning": 28.6,
+    "long_context": null,
+    "agentic_tools": 76.0,
+    "co2_g_medium": 3.167
+   },
+   {
+    "level": "xhigh",
+    "coding": 56.6,
+    "math_physics": 70.5,
+    "science_reasoning": 72.9,
+    "knowledge": 67.2,
+    "document_reasoning": 28.0,
+    "long_context": null,
+    "agentic_tools": 76.1,
+    "co2_g_medium": 5.398
+   },
+   {
+    "level": "max",
+    "coding": 54.8,
+    "math_physics": 71.5,
+    "science_reasoning": 75.2,
+    "knowledge": 68.6,
+    "document_reasoning": 29.8,
+    "long_context": null,
+    "agentic_tools": 77.2,
+    "co2_g_medium": 14.301
+   }
+  ],
+  "GPT-6.2 Sol": [
+   {
+    "level": "low",
+    "coding": 34.6,
+    "math_physics": 58.0,
+    "science_reasoning": 35.8,
+    "knowledge": 54.6,
+    "document_reasoning": 28.6,
+    "long_context": null,
+    "agentic_tools": 63.2,
+    "co2_g_medium": 1.301
+   },
+   {
+    "level": "medium",
+    "coding": 48.8,
+    "math_physics": 64.0,
+    "science_reasoning": 55.6,
+    "knowledge": 59.2,
+    "document_reasoning": 29.2,
+    "long_context": null,
+    "agentic_tools": 70.3,
+    "co2_g_medium": 1.366
+   },
+   {
+    "level": "high",
+    "coding": 49.4,
+    "math_physics": 61.5,
+    "science_reasoning": 63.0,
+    "knowledge": 61.4,
+    "document_reasoning": 28.8,
+    "long_context": null,
+    "agentic_tools": 69.9,
+    "co2_g_medium": 2.178
+   },
+   {
+    "level": "xhigh",
+    "coding": 49.4,
+    "math_physics": 62.5,
+    "science_reasoning": 64.2,
+    "knowledge": 60.7,
+    "document_reasoning": 28.4,
+    "long_context": null,
+    "agentic_tools": 70.6,
+    "co2_g_medium": 4.291
+   },
+   {
+    "level": "max",
+    "coding": 52.2,
+    "math_physics": 62.5,
+    "science_reasoning": 65.8,
+    "knowledge": 61.6,
+    "document_reasoning": 30.0,
+    "long_context": null,
+    "agentic_tools": 71.3,
+    "co2_g_medium": 8.311
+   }
+  ],
+  "Gemini 4 Carbon": [
+   {
+    "level": "low",
+    "coding": 46.1,
+    "math_physics": 65.0,
+    "science_reasoning": 61.9,
+    "knowledge": 49.2,
+    "document_reasoning": 28.6,
+    "long_context": null,
+    "agentic_tools": 63.5,
+    "co2_g_medium": 0.462
+   },
+   {
+    "level": "medium",
+    "coding": 50.0,
+    "math_physics": 69.0,
+    "science_reasoning": 64.9,
+    "knowledge": 48.9,
+    "document_reasoning": 29.6,
+    "long_context": null,
+    "agentic_tools": 77.6,
+    "co2_g_medium": 0.7
+   },
+   {
+    "level": "high",
+    "coding": 52.9,
+    "math_physics": 69.0,
+    "science_reasoning": 66.9,
+    "knowledge": 58.3,
+    "document_reasoning": 28.4,
+    "long_context": 79.3,
+    "agentic_tools": 77.8,
+    "co2_g_medium": 1.398
+   }
+  ],
+  "Gemini 4 Hydrogen": [
+   {
+    "level": "low",
+    "coding": 8.0,
+    "math_physics": 48.0,
+    "science_reasoning": 17.3,
+    "knowledge": 46.2,
+    "document_reasoning": 28.2,
+    "long_context": null,
+    "agentic_tools": 60.5,
+    "co2_g_medium": 0.202
+   },
+   {
+    "level": "medium",
+    "coding": 30.4,
+    "math_physics": 61.0,
+    "science_reasoning": 31.4,
+    "knowledge": 48.3,
+    "document_reasoning": 32.8,
+    "long_context": null,
+    "agentic_tools": 72.0,
+    "co2_g_medium": 0.289
+   },
+   {
+    "level": "high",
+    "coding": 45.2,
+    "math_physics": 61.5,
+    "science_reasoning": 48.2,
+    "knowledge": 48.2,
+    "document_reasoning": 30.0,
+    "long_context": null,
+    "agentic_tools": 74.4,
+    "co2_g_medium": 0.368
+   },
+   {
+    "level": "xhigh",
+    "coding": 46.2,
+    "math_physics": 66.0,
+    "science_reasoning": 54.2,
+    "knowledge": 50.5,
+    "document_reasoning": 27.6,
+    "long_context": null,
+    "agentic_tools": 76.1,
+    "co2_g_medium": 0.807
+   }
+  ],
+  "Gemini 4 Neon": [
+   {
+    "level": "low",
+    "coding": 29.8,
+    "math_physics": 62.0,
+    "science_reasoning": 40.7,
+    "knowledge": 56.6,
+    "document_reasoning": 31.4,
+    "long_context": null,
+    "agentic_tools": 76.0,
+    "co2_g_medium": 0.444
+   },
+   {
+    "level": "medium",
+    "coding": 45.7,
+    "math_physics": 61.5,
+    "science_reasoning": 59.2,
+    "knowledge": 57.9,
+    "document_reasoning": 32.8,
+    "long_context": null,
+    "agentic_tools": 77.8,
+    "co2_g_medium": 0.556
+   },
+   {
+    "level": "high",
+    "coding": 52.4,
+    "math_physics": 59.0,
+    "science_reasoning": 67.1,
+    "knowledge": 59.4,
+    "document_reasoning": 33.4,
+    "long_context": null,
+    "agentic_tools": 79.2,
+    "co2_g_medium": 0.704
+   },
+   {
+    "level": "xhigh",
+    "coding": 54.0,
+    "math_physics": 60.5,
+    "science_reasoning": 70.6,
+    "knowledge": 60.5,
+    "document_reasoning": 28.0,
+    "long_context": null,
+    "agentic_tools": 79.3,
+    "co2_g_medium": 1.119
+   }
+  ],
+  "Grok 4.7": [
+   {
+    "level": "low",
+    "coding": 19.0,
+    "math_physics": 43.5,
+    "science_reasoning": 11.6,
+    "knowledge": 45.7,
+    "document_reasoning": 21.4,
+    "long_context": 80.0,
+    "agentic_tools": 56.7,
+    "co2_g_medium": 2.586
+   },
+   {
+    "level": "high",
+    "coding": 26.2,
+    "math_physics": 37.0,
+    "science_reasoning": 16.6,
+    "knowledge": 41.8,
+    "document_reasoning": 23.2,
+    "long_context": 77.0,
+    "agentic_tools": 63.5,
+    "co2_g_medium": 5.152
+   },
+   {
+    "level": "xhigh",
+    "coding": 27.2,
+    "math_physics": 33.5,
+    "science_reasoning": 17.3,
+    "knowledge": 42.7,
+    "document_reasoning": 20.0,
+    "long_context": 76.7,
+    "agentic_tools": 65.6,
+    "co2_g_medium": 7.042
+   }
+  ],
+  "Nova 2.0 Lite": [
+   {
+    "level": "non-reasoning",
+    "coding": 6.8,
+    "math_physics": 0.0,
+    "science_reasoning": 2.9,
+    "knowledge": null,
+    "document_reasoning": null,
+    "long_context": 18.7,
+    "agentic_tools": null,
+    "co2_g_medium": 0.634
+   },
+   {
+    "level": "low",
+    "coding": 3.8,
+    "math_physics": 0.0,
+    "science_reasoning": 4.0,
+    "knowledge": null,
+    "document_reasoning": null,
+    "long_context": 54.3,
+    "agentic_tools": null,
+    "co2_g_medium": 1.088
+   },
+   {
+    "level": "medium",
+    "coding": 17.4,
+    "math_physics": 0.0,
+    "science_reasoning": 9.0,
+    "knowledge": null,
+    "document_reasoning": null,
+    "long_context": 60.0,
+    "agentic_tools": null,
+    "co2_g_medium": 1.608
+   },
+   {
+    "level": "high",
+    "coding": 16.1,
+    "math_physics": 0.3,
+    "science_reasoning": 11.6,
+    "knowledge": null,
+    "document_reasoning": null,
+    "long_context": 60.3,
+    "agentic_tools": null,
+    "co2_g_medium": 1.632
+   }
+  ],
+  "Nova 2.0 Pro Preview": [
+   {
+    "level": "non-reasoning",
+    "coding": 17.2,
+    "math_physics": 0.0,
+    "science_reasoning": 3.9,
+    "knowledge": null,
+    "document_reasoning": null,
+    "long_context": 30.0,
+    "agentic_tools": null,
+    "co2_g_medium": 0.672
+   },
+   {
+    "level": "low",
+    "coding": 19.5,
+    "math_physics": 0.0,
+    "science_reasoning": 5.2,
+    "knowledge": null,
+    "document_reasoning": null,
+    "long_context": 64.7,
+    "agentic_tools": null,
+    "co2_g_medium": 1.1
+   },
+   {
+    "level": "medium",
+    "coding": 29.6,
+    "math_physics": 0.0,
+    "science_reasoning": 9.4,
+    "knowledge": null,
+    "document_reasoning": null,
+    "long_context": 64.0,
+    "agentic_tools": null,
+    "co2_g_medium": 1.531
+   }
+  ],
+  "gpt-oss-120b": [
+   {
+    "level": "low",
+    "coding": 13.9,
+    "math_physics": 0.0,
+    "science_reasoning": 5.9,
+    "knowledge": null,
+    "document_reasoning": null,
+    "long_context": 46.0,
+    "agentic_tools": null,
+    "co2_g_medium": 0.446
+   },
+   {
+    "level": "high",
+    "coding": 0.0,
+    "math_physics": 4.0,
+    "science_reasoning": 1.9,
+    "knowledge": 21.7,
+    "document_reasoning": 4.2,
+    "long_context": 52.0,
+    "agentic_tools": 0.2,
+    "co2_g_medium": 0.829
+   }
+  ],
+  "gpt-oss-20b": [
+   {
+    "level": "low",
+    "coding": 4.5,
+    "math_physics": 0.0,
+    "science_reasoning": 5.3,
+    "knowledge": null,
+    "document_reasoning": null,
+    "long_context": 31.0,
+    "agentic_tools": null,
+    "co2_g_medium": 0.408
+   },
+   {
+    "level": "high",
+    "coding": 0.0,
+    "math_physics": 1.4,
+    "science_reasoning": 4.8,
+    "knowledge": null,
+    "document_reasoning": 2.0,
+    "long_context": 34.7,
+    "agentic_tools": 0.2,
+    "co2_g_medium": 0.766
+   }
+  ]
+ },
+ "instant_vs_thinking_retention": {
+  "coding": 0.722,
+  "math_physics": 0.554,
+  "science_reasoning": 0.461,
+  "knowledge": 0.848,
+  "document_reasoning": 0.872,
+  "long_context": 0.829,
+  "agentic_tools": 0.851
+ },
+ "co2_top_vs_lowest_level": {
+  "Claude Fable 5.1": 9.6,
+  "Claude Fable 5.2": 13.6,
+  "Claude Haiku 5.5": 16.8,
+  "Claude Opus 5.5": 24.7,
+  "Claude Sonnet 5.5": 26.2,
+  "DeepSeek V4 Pro 0813": 5.0,
+  "DeepSeek V4.1 Flash 1017": 6.8,
+  "GPT-6 Astra": 11.9,
+  "GPT-6 Luna": 5.9,
+  "GPT-6.1 Sol": 11.9,
+  "GPT-6.1 Terra": 10.2,
+  "GPT-6.2 Astra": 7.4,
+  "GPT-6.2 Sol": 6.4,
+  "Gemini 4 Carbon": 3.0,
+  "Gemini 4 Hydrogen": 4.0,
+  "Gemini 4 Neon": 2.5,
+  "Grok 4.7": 2.7,
+  "Nova 2.0 Lite": 2.6,
+  "Nova 2.0 Pro Preview": 2.3,
+  "gpt-oss-120b": 1.9,
+  "gpt-oss-20b": 1.9
+ },
+ "policy": {
+  "math": {
+   "mode": "thinking",
+   "evidence": "CritPt physics/math: Instant keeps 55% of Thinking's score (HLE: 34%)"
+  },
+  "code": {
+   "mode": "thinking_if_cues",
+   "evidence": "Coding (FrontierCode 2.0 & Terminal-Bench 4.0): Instant keeps 72%; Thinking for long code, errors, algorithms"
+  },
+  "factual_hard": {
+   "mode": "thinking",
+   "evidence": "HLE: Instant keeps 34%; Omniscience v1.1 accuracy: 85%"
+  },
+  "factual_simple": {
+   "mode": "instant",
+   "evidence": "No dataset benchmark for simple questions → validated by our evaluation"
+  },
+  "rewrite_translate": {
+   "mode": "instant",
+   "evidence": "No dataset benchmark → validated by our evaluation"
+  },
+  "summarize_extract": {
+   "mode": "instant",
+   "evidence": "No dataset benchmark → validated by our evaluation"
+  },
+  "writing_brainstorm": {
+   "mode": "instant",
+   "evidence": "No dataset benchmark → validated by our evaluation"
+  }
+ },
+ "task_bench": {
+  "coding": [
+   "FrontierCode 2.0",
+   "Terminal-Bench-Unified"
+  ],
+  "math_physics": [
+   "CritPt-Unified"
+  ],
+  "science_reasoning": [
+   "HLE-Unified",
+   "Terminal-Bench-Science 0.1"
+  ],
+  "knowledge": [
+   "AA-OmniscienceAccuracy"
+  ],
+  "document_reasoning": [
+   "GDP.pdf"
+  ],
+  "long_context": [
+   "AA-LCR (Long Context Reasoning)"
+  ],
+  "agentic_tools": [
+   "AutomationBench-AA"
+  ]
+ },
+ "prompt_task_to_bench": {
+  "math": "math_physics",
+  "code": "coding",
+  "factual_hard": "science_reasoning",
+  "factual_simple": "knowledge",
+  "rewrite_translate": "document_reasoning",
+  "summarize_extract": "long_context",
+  "writing_brainstorm": "document_reasoning"
+ }
+}

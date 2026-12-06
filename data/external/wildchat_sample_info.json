@@ -1,0 +1,64 @@
+{
+ "source": "https://huggingface.co/datasets/allenai/WildChat-1M",
+ "licence": "ODC-BY 1.0",
+ "seed": 0,
+ "groups_per_shard": 4,
+ "languages_kept": [
+  "English",
+  "French"
+ ],
+ "max_prompt_words": 6000,
+ "answer_tokens_est_rule": "answer_chars / 4",
+ "counts": {
+  "rows_read": 55856,
+  "dropped_language": 21489,
+  "dropped_redacted": 366,
+  "dropped_duplicate_prompt": 5332,
+  "dropped_empty": 72,
+  "dropped_prompt_over_6000_words": 67,
+  "row_groups_read": 56,
+  "kept_before_sampling": 28530
+ },
+ "rows": 20000,
+ "to_label": 1800,
+ "by_language": {
+  "English": 18905,
+  "French": 1095
+ },
+ "to_label_by_language": {
+  "English": 1685,
+  "French": 115
+ },
+ "by_model": {
+  "gpt-4-0314": 1298,
+  "gpt-3.5-turbo-0301": 3779,
+  "gpt-3.5-turbo-0613": 8905,
+  "gpt-4-1106-preview": 2545,
+  "gpt-3.5-turbo-0125": 2219,
+  "gpt-4-0125-preview": 1254
+ },
+ "by_shard": {
+  "0": 1155,
+  "1": 1056,
+  "2": 1014,
+  "3": 1277,
+  "4": 1308,
+  "5": 1518,
+  "6": 1523,
+  "7": 1343,
+  "8": 1767,
+  "9": 1320,
+  "10": 1620,
+  "11": 1716,
+  "12": 1737,
+  "13": 1646
+ },
+ "answer_tokens_est_quantiles": {
+  "5": 19.0,
+  "25": 163.4,
+  "50": 426.2,
+  "75": 644.0,
+  "95": 1062.5
+ },
+ "prompt_words_median": 56.0
+}

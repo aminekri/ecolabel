@@ -1,0 +1,211 @@
+/* EcoLabel on-page floating Nutri-Score widget for chatgpt.com.
+ * Prefixed with .ecolabel-* to avoid colliding with ChatGPT styles.
+ */
+#ecolabel-root {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483000;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #191919;
+  max-width: 340px;
+}
+
+.ecolabel-card {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid #dcdfe4;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  padding: 10px 12px;
+  backdrop-filter: blur(8px);
+}
+
+.ecolabel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ecolabel-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+  background: #6e7781;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+.ecolabel-badge.A { background: #038141; }
+.ecolabel-badge.B { background: #85BB2F; color: #191919; }
+.ecolabel-badge.C { background: #FECB02; color: #191919; }
+.ecolabel-badge.D { background: #EE8100; }
+.ecolabel-badge.E { background: #E63E11; }
+
+.ecolabel-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.ecolabel-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ecolabel-state {
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4b5563;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ecolabel-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E63E11;
+  display: inline-block;
+  animation: ecolabel-blink 1s ease-in-out infinite;
+}
+@keyframes ecolabel-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.ecolabel-nums {
+  font-size: 12.5px;
+  color: #191919;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ecolabel-sub {
+  font-size: 11.5px;
+  color: #5f6368;
+  margin-top: 2px;
+}
+
+.ecolabel-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ecolabel-mode-select {
+  font: inherit;
+  font-size: 11px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  padding: 2px 5px;
+  background: #f8f9fa;
+  color: #191919;
+  cursor: pointer;
+}
+
+.ecolabel-icon-btn {
+  border: 0;
+  background: transparent;
+  color: #5f6368;
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1;
+}
+.ecolabel-icon-btn:hover {
+  background: #eef0f3;
+  color: #191919;
+}
+
+.ecolabel-tips {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #eceef1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ecolabel-tip {
+  background: #f6f8fa;
+  border: 1px solid #e3e7ec;
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-size: 12px;
+}
+.ecolabel-tip.saving {
+  background: #f0faf4;
+  border-color: #b7dfc7;
+}
+.ecolabel-tip.advice {
+  background: #fff9eb;
+  border-color: #f3d796;
+}
+
+.ecolabel-tip-head {
+  font-weight: 600;
+  color: #191919;
+}
+
+.ecolabel-tip-hint {
+  font-size: 11.5px;
+  color: #525866;
+  margin-top: 2px;
+}
+
+.ecolabel-tip-btn {
+  margin-top: 5px;
+  border: 1px solid #038141;
+  background: #038141;
+  color: #fff;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ecolabel-tip-btn:hover {
+  background: #026934;
+}
+
+.ecolabel-foot {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid #eceef1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.ecolabel-foot a {
+  color: #038141;
+  text-decoration: none;
+  font-weight: 600;
+}
+.ecolabel-foot a:hover {
+  text-decoration: underline;
+}
+
+#ecolabel-root.collapsed .ecolabel-tips,
+#ecolabel-root.collapsed .ecolabel-foot,
+#ecolabel-root.collapsed .ecolabel-sub {
+  display: none;
+}

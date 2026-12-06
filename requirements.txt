@@ -1,0 +1,14 @@
+pandas
+numpy
+pyarrow
+scikit-learn
+matplotlib
+jupyter
+datasets
+fastapi
+uvicorn
+pydantic
+python-dotenv
+requests
+pytest
+httpx

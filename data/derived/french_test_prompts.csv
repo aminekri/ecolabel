@@ -1,0 +1,57 @@
+text,label
+Résous l'équation 3x + 7 = 25.,math
+Un train part de Paris à 8h à 120 km/h et un autre part de Lyon à 9h à 90 km/h vers Paris. À quelle heure se croisent-ils ?,math
+Calcule la dérivée de f(x) = x² ln(x).,math
+Combien font 15 % de 240 ?,math
+Quelle est la probabilité d'obtenir exactement deux faces en lançant trois pièces ?,math
+Factorise x² - 5x + 6.,math
+Un robinet remplit une cuve en 6 heures et une vanne la vide en 9 heures. Combien de temps faut-il pour la remplir si la vanne est ouverte ?,math
+Calcule l'intégrale de 0 à 1 de x e^x dx.,math
+Écris une fonction Python qui renvoie la liste des nombres premiers inférieurs à n.,code
+Pourquoi mon code JavaScript affiche undefined quand je lis cette propriété ?,code
+Comment faire une jointure gauche en SQL entre une table clients et une table commandes ?,code
+Corrige cette erreur : TypeError: 'NoneType' object is not subscriptable,code
+Donne-moi un script bash qui renomme tous les fichiers .txt d'un dossier en .md.,code
+Que fait cette expression régulière : ^\d{3}-\d{4}$ ?,code
+Je veux créer une API REST avec Flask et une base SQLite. Par où commencer ?,code
+Écris une requête SQL qui compte le nombre de commandes par client.,code
+Pourquoi exactement le ciel est-il bleu le jour et rouge au coucher du soleil ? Explique avec la diffusion de Rayleigh.,factual_hard
+Quelles sont les différences entre la responsabilité contractuelle et la responsabilité délictuelle en droit français et dans quels cas peut-on les cumuler ?,factual_hard
+Explique le mécanisme par lequel la metformine réduit la glycémie et pourquoi elle est déconseillée en cas d'insuffisance rénale sévère.,factual_hard
+Comment l'inflation agit-elle sur les taux d'intérêt réels et sur l'investissement selon la théorie keynésienne ?,factual_hard
+Pourquoi le principe d'exclusion de Pauli empêche-t-il l'effondrement d'une naine blanche et à partir de quelle masse cela cesse-t-il ?,factual_hard
+Analyse les causes économiques et politiques de la crise de 1929 et la manière dont elles se sont enchaînées.,factual_hard
+Compare la transcription chez les procaryotes et chez les eucaryotes en détaillant les différences de régulation.,factual_hard
+Pourquoi la loi de Hubble implique-t-elle une expansion de l'univers et comment mesure-t-on le décalage vers le rouge ?,factual_hard
+Quelle est la capitale de l'Australie ?,factual_simple
+C'est quoi la photosynthèse ?,factual_simple
+Combien de joueurs y a-t-il dans une équipe de rugby à XV ?,factual_simple
+Qui a écrit Les Misérables ?,factual_simple
+Quelle est la différence entre « ou » et « où » ?,factual_simple
+En quelle année le mur de Berlin est-il tombé ?,factual_simple
+Quel est un bon jeu de société à jouer à deux ?,factual_simple
+Comment cuire des pâtes al dente ?,factual_simple
+Traduis en anglais : « Je voudrais réserver une table pour quatre personnes demain soir. »,rewrite_translate
+Reformule cette phrase de manière plus polie : « Envoyez-moi le dossier tout de suite. »,rewrite_translate
+Corrige les fautes d'orthographe : « Je n'ai pas pus venir hier car j'étais malade. »,rewrite_translate
+Traduis ce texte en espagnol : Notre entreprise vous remercie de la confiance que vous lui accordez depuis plusieurs années.,rewrite_translate
+"Rends ce paragraphe plus concis : Dans le cadre de la réunion qui aura lieu la semaine prochaine, nous aimerions vous informer que l'ordre du jour a été légèrement modifié.",rewrite_translate
+Peux-tu paraphraser cette phrase : Le chat dort sur le canapé depuis ce matin.,rewrite_translate
+"Mets ce mail sur un ton plus amical : Bonjour, veuillez trouver ci-joint le document demandé. Cordialement.",rewrite_translate
+Translate to French: Thank you for your patience while we fix the problem.,rewrite_translate
+Résume ce texte en trois phrases : La Révolution française commence en 1789 avec la convocation des États généraux. Elle met fin à la monarchie absolue et proclame la Déclaration des droits de l'homme. Après la chute de la royauté en 1792 s'ouvre la Terreur puis le Directoire.,summarize_extract
+Extrais les dates et les noms propres de ce paragraphe : Napoléon est né à Ajaccio en 1769 et s'est fait sacrer empereur à Notre-Dame en 1804 en présence du pape Pie VII.,summarize_extract
+Donne-moi les points clés de cet article : Le télétravail s'est généralisé depuis 2020. Les salariés gagnent du temps de trajet mais disent souffrir d'isolement. Les entreprises réduisent leurs surfaces de bureaux.,summarize_extract
+"Fais un résumé de cet e-mail : Bonjour à tous, la réunion de jeudi est reportée à vendredi 14h en salle B. Merci d'apporter vos rapports mensuels. Un déjeuner sera offert.",summarize_extract
+"Quel est le sujet principal de ce passage : « Les abeilles jouent un rôle essentiel dans la pollinisation, mais leurs populations déclinent à cause des pesticides et de la perte d'habitat. »",summarize_extract
+"Trouve un titre pour ce texte : Cette année, le festival a accueilli plus de cinquante mille visiteurs venus écouter des groupes locaux dans les rues du centre-ville.",summarize_extract
+Liste les actions à faire dans ce compte rendu : Paul enverra le devis lundi. Marie appellera le fournisseur. Il faut aussi réserver la salle pour le 12.,summarize_extract
+Extrais le montant total et la date de cette facture : Facture n°2024-118 du 12/03/2024. Prestation de conseil : 380 €. Frais de déplacement : 70 €. Total : 450 €.,summarize_extract
+Écris une histoire courte sur un dragon qui a peur du feu.,writing_brainstorm
+Donne-moi dix idées de noms pour une boulangerie.,writing_brainstorm
+Rédige une lettre de motivation pour un stage en marketing.,writing_brainstorm
+Écris un poème sur l'automne.,writing_brainstorm
+Propose un plan détaillé pour une dissertation sur le bonheur.,writing_brainstorm
+Invente un dialogue entre un pirate et un robot.,writing_brainstorm
+Écris un article de blog sur les bienfaits de la marche à pied.,writing_brainstorm
+Aide-moi à trouver des idées de cadeaux pour l'anniversaire de ma mère.,writing_brainstorm

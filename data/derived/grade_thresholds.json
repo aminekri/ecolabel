@@ -1,0 +1,38 @@
+{
+ "co2_g": [
+  0.463,
+  0.939,
+  1.84,
+  4.894
+ ],
+ "water_ml": [
+  3.83,
+  13.02,
+  28.26,
+  67.21
+ ],
+ "grades": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E"
+ ],
+ "n_pairs": 408,
+ "robustness_alt_window": {
+  "co2_g": [
+   0.414,
+   0.907,
+   1.834,
+   5.091
+  ],
+  "water_ml": [
+   3.67,
+   12.82,
+   27.14,
+   72.99
+  ]
+ },
+ "rule": "points = round_half_up((co2_points + water_points)/2); +1 if a ≥95%-quality option saves ≥50% CO2, +2 if ≥80%; cap E",
+ "source": "quintiles of per (model, length) medians across 136 active models on 6 verified hosts (last 30 days ending 2026-12-06)"
+}

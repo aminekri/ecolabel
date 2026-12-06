@@ -1,0 +1,20 @@
+# data: the organisers' CSV is not committed (75 MB) — put it in data/raw/
+data/raw/*
+!data/raw/README.md
+# secrets
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# os
+.DS_Store
+Thumbs.db
+# engine runtime
+engine/*.db
+# large external samples (re-download with scripts/get_wildchat.py); labels are committed
+data/external/*.parquet
+
+# prompt text of the label spot-check sheets (re-create with scripts/check_labels.py --make)
+data/external/wildchat_spotcheck*.csv

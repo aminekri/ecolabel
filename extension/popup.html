@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EcoLabel</title>
+<style>
+  :root {
+    --ink: #191919; --muted: #5f6368; --line: #e3e5e8; --bg: #f6f7f4; --card: #fff;
+    --A: #038141; --B: #85BB2F; --C: #FECB02; --D: #EE8100; --E: #E63E11;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 380px; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); padding: 12px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  h1 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 6px; }
+  .pill { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: #e8eaed; color: var(--muted); font-weight: 600; }
+  .pill.on { background: #e6f4ea; color: #038141; }
+  .pill.off { background: #fce8e6; color: #c5221f; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  h2 { margin: 0 0 8px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .stat { background: #fafafa; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+  .stat span { display: block; font-size: 10.5px; color: var(--muted); }
+  .stat b { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .stat.saved { background: #f0faf4; border-color: #b7dfc7; }
+  .stat.saved b { color: #02632f; }
+  textarea, select { width: 100%; font: inherit; border: 1px solid #d0d5dd; border-radius: 7px; padding: 6px 8px; background: #fff; color: var(--ink); }
+  textarea { resize: vertical; min-height: 60px; }
+  .row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 7px; padding: 6px 10px; cursor: pointer; background: var(--A); color: #fff; }
+  button.sec { background: #eef0f3; color: var(--ink); }
+  button:hover { opacity: 0.92; }
+  .res { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .grade { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 7px; border-radius: 7px; font-weight: 800; color: #fff; font-size: 15px; margin-right: 8px; }
+  .A { background: var(--A); } .B { background: var(--B); color: var(--ink); } .C { background: var(--C); color: var(--ink); } .D { background: var(--D); } .E { background: var(--E); }
+  .tip { margin-top: 5px; padding: 5px 8px; border-radius: 7px; font-size: 12px; background: #f0faf4; border: 1px solid #b7dfc7; }
+  .tip.advice { background: #fff9eb; border-color: #f3d796; }
+  .alt-list { margin: 6px 0 0; padding: 0; list-style: none; }
+  .alt-list li { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px dashed var(--line); font-size: 12px; }
+  .alt-list li:last-child { border-bottom: 0; }
+  .est { font-size: 10px; background: #fff3cd; color: #856404; padding: 1px 5px; border-radius: 4px; margin-left: 4px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); }
+  a { color: var(--A); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>EcoLabel</h1>
+    <span class="pill" id="engine-status">Checking…</span>
+  </header>
+
+  <section class="card">
+    <h2>Today's totals</h2>
+    <div class="grid" id="totals-grid">
+      <div class="stat"><span>Replies</span><b id="t-events">0</b></div>
+      <div class="stat"><span>CO₂</span><b id="t-co2">0 g</b></div>
+      <div class="stat saved"><span>CO₂ saved</span><b id="t-saved">0 g</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Prompt tester (works offline &amp; stage backup)</h2>
+    <textarea id="prompt-input" placeholder="Paste any prompt to predict its Nutri-Score grade and tips…"></textarea>
+    <div class="row">
+      <select id="mode-select">
+        <option value="thinking">ChatGPT Thinking</option>
+        <option value="no_thinking">ChatGPT Instant</option>
+        <option value="thinking_extended">ChatGPT Extended</option>
+        <option value="auto">ChatGPT Auto</option>
+      </select>
+      <button type="button" id="btn-test">Predict</button>
+      <button type="button" class="sec" id="btn-log" title="Send simulated reply with predicted duration to dashboard">Log to dashboard</button>
+    </div>
+    <div class="res" id="test-result" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Greener-models finder (≥ 95 % quality, ≥ 30 % less CO₂)</h2>
+    <div class="row">
+      <select id="model-select"></select>
+      <select id="task-select" style="width: 45%;"></select>
+    </div>
+    <ul class="alt-list" id="alt-list"></ul>
+  </section>
+
+  <div class="foot">
+    <span>Prompt text never leaves your browser</span>
+    <a href="http://localhost:8000/dashboard" target="_blank" rel="noopener noreferrer">Open Dashboard ↗</a>
+  </div>
+
+  <script src="classifier.js"></script>
+  <script src="engine_logic.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

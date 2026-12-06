@@ -1,0 +1,197 @@
+{
+ "families": {
+  "GPT-5": [
+   {
+    "level": "minimal",
+    "coding": 47.5,
+    "math": 32.0,
+    "science_reasoning": 67.0,
+    "knowledge": 28.0,
+    "instruction_following": 46.0,
+    "long_context": 25.0,
+    "agentic_tools": 67.0,
+    "co2_g_medium": 1.091
+   },
+   {
+    "level": "low",
+    "coding": 57.5,
+    "math": 83.0,
+    "science_reasoning": 81.0,
+    "knowledge": 37.0,
+    "instruction_following": 67.0,
+    "long_context": 59.0,
+    "agentic_tools": 84.0,
+    "co2_g_medium": 1.702
+   },
+   {
+    "level": "medium",
+    "coding": 55.5,
+    "math": 92.0,
+    "science_reasoning": 84.0,
+    "knowledge": 39.0,
+    "instruction_following": 71.0,
+    "long_context": 73.0,
+    "agentic_tools": 87.0,
+    "co2_g_medium": 3.814
+   },
+   {
+    "level": "high",
+    "coding": 64.0,
+    "math": 94.0,
+    "science_reasoning": 85.0,
+    "knowledge": 41.0,
+    "instruction_following": 73.0,
+    "long_context": 76.0,
+    "agentic_tools": 85.0,
+    "co2_g_medium": 7.386
+   }
+  ],
+  "GPT-5 mini": [
+   {
+    "level": "minimal",
+    "coding": 45.5,
+    "math": 47.0,
+    "science_reasoning": 69.0,
+    "knowledge": 18.0,
+    "instruction_following": 46.0,
+    "long_context": 36.0,
+    "agentic_tools": 32.0,
+    "co2_g_medium": 0.394
+   },
+   {
+    "level": "medium",
+    "coding": 55.0,
+    "math": 85.0,
+    "science_reasoning": 80.0,
+    "knowledge": 22.0,
+    "instruction_following": 71.0,
+    "long_context": 66.0,
+    "agentic_tools": 71.0,
+    "co2_g_medium": 0.996
+   },
+   {
+    "level": "high",
+    "coding": 61.5,
+    "math": 91.0,
+    "science_reasoning": 83.0,
+    "knowledge": 24.0,
+    "instruction_following": 75.0,
+    "long_context": 68.0,
+    "agentic_tools": 68.0,
+    "co2_g_medium": 3.603
+   }
+  ],
+  "GPT-5 nano": [
+   {
+    "level": "minimal",
+    "coding": 38.0,
+    "math": 27.0,
+    "science_reasoning": 43.0,
+    "knowledge": 11.0,
+    "instruction_following": 33.0,
+    "long_context": 20.0,
+    "agentic_tools": 26.0,
+    "co2_g_medium": 0.153
+   },
+   {
+    "level": "medium",
+    "coding": 55.0,
+    "math": 78.0,
+    "science_reasoning": 67.0,
+    "knowledge": 16.0,
+    "instruction_following": 66.0,
+    "long_context": 40.0,
+    "agentic_tools": 30.0,
+    "co2_g_medium": 0.999
+   },
+   {
+    "level": "high",
+    "coding": 58.0,
+    "math": 84.0,
+    "science_reasoning": 68.0,
+    "knowledge": 18.0,
+    "instruction_following": 68.0,
+    "long_context": 42.0,
+    "agentic_tools": 37.0,
+    "co2_g_medium": 2.017
+   }
+  ]
+ },
+ "instant_vs_thinking_retention_gpt5": {
+  "coding": 0.856,
+  "math": 0.348,
+  "science_reasoning": 0.798,
+  "knowledge": 0.718,
+  "instruction_following": 0.648,
+  "long_context": 0.342,
+  "agentic_tools": 0.77
+ },
+ "co2_top_vs_lowest_level": {
+  "GPT-5": 6.8,
+  "GPT-5 mini": 9.2,
+  "GPT-5 nano": 13.1
+ },
+ "policy": {
+  "math": {
+   "mode": "thinking",
+   "evidence": "AIME 2025: Instant keeps 35% of Thinking's score"
+  },
+  "code": {
+   "mode": "thinking_if_cues",
+   "evidence": "Coding: Instant keeps 86%; Thinking for long code, errors, algorithms"
+  },
+  "factual_hard": {
+   "mode": "thinking",
+   "evidence": "GPQA: Instant keeps 80%; Omniscience accuracy: 72%"
+  },
+  "factual_simple": {
+   "mode": "instant",
+   "evidence": "No dataset benchmark for simple questions → validated by our evaluation"
+  },
+  "rewrite_translate": {
+   "mode": "instant",
+   "evidence": "No dataset benchmark → validated by our evaluation"
+  },
+  "summarize_extract": {
+   "mode": "instant",
+   "evidence": "No dataset benchmark → validated by our evaluation"
+  },
+  "writing_brainstorm": {
+   "mode": "instant",
+   "evidence": "No dataset benchmark → validated by our evaluation"
+  }
+ },
+ "task_bench": {
+  "coding": [
+   "LiveCodeBench (Coding)",
+   "SciCode (Coding)"
+  ],
+  "math": [
+   "AIME 2025 (Competition Math)"
+  ],
+  "science_reasoning": [
+   "GPQA Diamond (Scientific Reasoning)"
+  ],
+  "knowledge": [
+   "AA-OmniscienceAccuracy"
+  ],
+  "instruction_following": [
+   "IFBench (Instruction Following)"
+  ],
+  "long_context": [
+   "AA-LCR (Long Context Reasoning)"
+  ],
+  "agentic_tools": [
+   "𝜏²-Bench Telecom (Agentic Tool Use)"
+  ]
+ },
+ "prompt_task_to_bench": {
+  "math": "math",
+  "code": "coding",
+  "factual_hard": "science_reasoning",
+  "factual_simple": "knowledge",
+  "rewrite_translate": "instruction_following",
+  "summarize_extract": "long_context",
+  "writing_brainstorm": "instruction_following"
+ }
+}

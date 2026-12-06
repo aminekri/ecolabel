@@ -1,0 +1,363 @@
+{
+ "method": {
+  "vectorizer": "TfidfVectorizer(analyzer=\"char_wb\", ngram_range=(3,5), lowercase=True, sublinear_tf=True, max_features=20000)",
+  "classifier": "LogisticRegression(max_iter=2000, class_weight=\"balanced\")",
+  "length_model": "Ridge(alpha=3.0) on the same vectors, target log(words)",
+  "seed": 42,
+  "labels": [
+   "math",
+   "code",
+   "rewrite_translate",
+   "summarize_extract",
+   "writing_brainstorm",
+   "factual_qa"
+  ]
+ },
+ "data": {
+  "pool": 9574,
+  "train": 7642,
+  "test": 1932,
+  "per_class_train": {
+   "summarize_extract": 1702,
+   "factual_qa": 1645,
+   "writing_brainstorm": 1615,
+   "math": 1447,
+   "code": 933,
+   "rewrite_translate": 300
+  },
+  "per_class_test": {
+   "summarize_extract": 448,
+   "math": 403,
+   "writing_brainstorm": 385,
+   "factual_qa": 355,
+   "code": 241,
+   "rewrite_translate": 100
+  },
+  "sources": {
+   "dolly": 6000,
+   "gsm8k": 1200,
+   "mbpp": 974,
+   "handmade": 900,
+   "math": 500
+  },
+  "dolly_classification_category": "left out (ambiguous)",
+  "closed_qa_mapped_to": "summarize_extract",
+  "evaluation_prompts": 80,
+  "wild_prompts": 60,
+  "wild_b_prompts": 30,
+  "handmade_prompts": 900,
+  "handmade_by_task": {
+   "rewrite_translate": 400,
+   "code": 200,
+   "math": 150,
+   "summarize_extract": 150
+  }
+ },
+ "heldout_test": {
+  "n": 1932,
+  "accuracy": 0.8432,
+  "balanced_accuracy": 0.8162,
+  "macro_f1": 0.8313,
+  "policy_group_accuracy": 0.9648,
+  "per_class_recall": {
+   "math": 0.99,
+   "code": 0.822,
+   "rewrite_translate": 0.67,
+   "summarize_extract": 0.915,
+   "writing_brainstorm": 0.745,
+   "factual_qa": 0.755
+  },
+  "accuracy_by_source": {
+   "dolly": {
+    "n": 1133,
+    "accuracy": 0.8129
+   },
+   "gsm8k": {
+    "n": 260,
+    "accuracy": 0.9962
+   },
+   "handmade": {
+    "n": 258,
+    "accuracy": 0.655
+   },
+   "math": {
+    "n": 100,
+    "accuracy": 0.99
+   },
+   "mbpp": {
+    "n": 181,
+    "accuracy": 1.0
+   }
+  },
+  "accuracy_by_prompt_length": {
+   "<= 20 words": {
+    "n": 1047,
+    "accuracy": 0.7832
+   },
+   "21-100 words": {
+    "n": 709,
+    "accuracy": 0.8956
+   },
+   "> 100 words": {
+    "n": 176,
+    "accuracy": 0.9886
+   }
+  },
+  "confusion_matrix": {
+   "true math": {
+    "math": 399,
+    "code": 0,
+    "rewrite_translate": 0,
+    "summarize_extract": 1,
+    "writing_brainstorm": 2,
+    "factual_qa": 1
+   },
+   "true code": {
+    "math": 0,
+    "code": 198,
+    "rewrite_translate": 0,
+    "summarize_extract": 0,
+    "writing_brainstorm": 18,
+    "factual_qa": 25
+   },
+   "true rewrite_translate": {
+    "math": 2,
+    "code": 0,
+    "rewrite_translate": 67,
+    "summarize_extract": 23,
+    "writing_brainstorm": 4,
+    "factual_qa": 4
+   },
+   "true summarize_extract": {
+    "math": 3,
+    "code": 0,
+    "rewrite_translate": 7,
+    "summarize_extract": 410,
+    "writing_brainstorm": 5,
+    "factual_qa": 23
+   },
+   "true writing_brainstorm": {
+    "math": 4,
+    "code": 2,
+    "rewrite_translate": 2,
+    "summarize_extract": 6,
+    "writing_brainstorm": 287,
+    "factual_qa": 84
+   },
+   "true factual_qa": {
+    "math": 10,
+    "code": 0,
+    "rewrite_translate": 3,
+    "summarize_extract": 3,
+    "writing_brainstorm": 71,
+    "factual_qa": 268
+   }
+  },
+  "note": "random 20 % of the Dolly/GSM8K/MATH/MBPP rows + the held-out TEMPLATES of our generated prompts"
+ },
+ "evaluation_prompts": {
+  "n": 80,
+  "accuracy": 0.9125,
+  "balanced_accuracy": 0.9125,
+  "macro_f1": 0.7335,
+  "policy_group_accuracy": 1.0,
+  "note": "the 80 prompts of TASKS.md T51, held out before training"
+ },
+ "wild_prompts": {
+  "n": 60,
+  "accuracy": 0.8167,
+  "balanced_accuracy": 0.8167,
+  "macro_f1": 0.8177,
+  "policy_group_accuracy": 0.8833,
+  "confusion_matrix": {
+   "true math": {
+    "math": 7,
+    "code": 0,
+    "rewrite_translate": 0,
+    "summarize_extract": 0,
+    "writing_brainstorm": 0,
+    "factual_qa": 3
+   },
+   "true code": {
+    "math": 0,
+    "code": 8,
+    "rewrite_translate": 1,
+    "summarize_extract": 0,
+    "writing_brainstorm": 0,
+    "factual_qa": 1
+   },
+   "true rewrite_translate": {
+    "math": 0,
+    "code": 0,
+    "rewrite_translate": 10,
+    "summarize_extract": 0,
+    "writing_brainstorm": 0,
+    "factual_qa": 0
+   },
+   "true summarize_extract": {
+    "math": 1,
+    "code": 0,
+    "rewrite_translate": 3,
+    "summarize_extract": 6,
+    "writing_brainstorm": 0,
+    "factual_qa": 0
+   },
+   "true writing_brainstorm": {
+    "math": 0,
+    "code": 0,
+    "rewrite_translate": 0,
+    "summarize_extract": 0,
+    "writing_brainstorm": 9,
+    "factual_qa": 1
+   },
+   "true factual_qa": {
+    "math": 1,
+    "code": 0,
+    "rewrite_translate": 0,
+    "summarize_extract": 0,
+    "writing_brainstorm": 0,
+    "factual_qa": 9
+   }
+  },
+  "note": "60 hand-written prompts, 10 per class. SEEN: their first-run failures guided the augmentation of this run, so this score is optimistic"
+ },
+ "wild_b_prompts": {
+  "n": 30,
+  "accuracy": 0.6333,
+  "balanced_accuracy": 0.6333,
+  "macro_f1": 0.607,
+  "policy_group_accuracy": 0.7667,
+  "confusion_matrix": {
+   "true math": {
+    "math": 4,
+    "code": 0,
+    "rewrite_translate": 0,
+    "summarize_extract": 0,
+    "writing_brainstorm": 0,
+    "factual_qa": 1
+   },
+   "true code": {
+    "math": 0,
+    "code": 1,
+    "rewrite_translate": 1,
+    "summarize_extract": 0,
+    "writing_brainstorm": 1,
+    "factual_qa": 2
+   },
+   "true rewrite_translate": {
+    "math": 1,
+    "code": 0,
+    "rewrite_translate": 3,
+    "summarize_extract": 0,
+    "writing_brainstorm": 1,
+    "factual_qa": 0
+   },
+   "true summarize_extract": {
+    "math": 0,
+    "code": 0,
+    "rewrite_translate": 1,
+    "summarize_extract": 2,
+    "writing_brainstorm": 2,
+    "factual_qa": 0
+   },
+   "true writing_brainstorm": {
+    "math": 0,
+    "code": 1,
+    "rewrite_translate": 0,
+    "summarize_extract": 0,
+    "writing_brainstorm": 4,
+    "factual_qa": 0
+   },
+   "true factual_qa": {
+    "math": 0,
+    "code": 0,
+    "rewrite_translate": 0,
+    "summarize_extract": 0,
+    "writing_brainstorm": 0,
+    "factual_qa": 5
+   }
+  },
+  "note": "30 fresh hand-written prompts (5 per class) written before this model was run; a few echo a template's wording; small sample"
+ },
+ "history": {
+  "round1_no_augmentation": {
+   "note": "first run: ~300 rewrite_translate + ~150 code templates, full-length Dolly contexts only; measured, then superseded (kept for honesty)",
+   "heldout_test_accuracy": 0.8566,
+   "evaluation_prompts_accuracy": 0.95,
+   "wild_accuracy": 0.6,
+   "wild_policy_group_accuracy": 0.7833,
+   "wild_summarize_extract_recall": 0.0,
+   "handmade_template_heldout_accuracy": 0.4576,
+   "rewrite_translate_recall": 0.458
+  }
+ },
+ "confidence": [
+  {
+   "set": "test",
+   "n": 1932,
+   "share_confident": 0.564,
+   "accuracy_when_confident": 0.967,
+   "accuracy_when_not": 0.683
+  },
+  {
+   "set": "eval",
+   "n": 80,
+   "share_confident": 0.637,
+   "accuracy_when_confident": 1.0,
+   "accuracy_when_not": 0.759
+  },
+  {
+   "set": "wild",
+   "n": 60,
+   "share_confident": 0.383,
+   "accuracy_when_confident": 1.0,
+   "accuracy_when_not": 0.703
+  },
+  {
+   "set": "wild_b",
+   "n": 30,
+   "share_confident": 0.267,
+   "accuracy_when_confident": 1.0,
+   "accuracy_when_not": 0.5
+  }
+ ],
+ "length_model": {
+  "alpha": 3.0,
+  "n_train": 12038,
+  "n_test": 2913,
+  "r2_log_words": 0.334,
+  "spearman": 0.573,
+  "mae_log_words": 0.796,
+  "bucket_accuracy": 0.9928,
+  "majority_baseline_accuracy": 0.9928,
+  "true_bucket_share": {
+   "Short": 0.9928,
+   "Medium": 0.0062,
+   "Long": 0.001
+  },
+  "predicted_bucket_share": {
+   "Short": 1.0
+  },
+  "auc_medium_or_long": 0.826,
+  "n_medium_or_long_test": 21,
+  "median_true_words": 30.0,
+  "median_predicted_words": 29.4
+ },
+ "model_json": {
+  "path": "extension/model.json",
+  "size_mb": 1.846,
+  "vocabulary": 20000,
+  "runner_check": {
+   "n": 440,
+   "same_label": 1.0,
+   "max_prob_diff": 1.6841639705056366e-06,
+   "max_rel_words_diff": 1.7214121709185903e-06
+  }
+ },
+ "limitations": [
+  "Dolly's answers are human-written and ~99 % Short, so the length model is barely better than 'always Short' (see length_model).",
+  "Templated prompts (rewrite_translate, part of code) are narrower than real user wording; the held-out templates and the wild prompts test this.",
+  "English only (French prompts: task T61).",
+  "Dolly category labels are noisy: confusions between factual_qa, summarize_extract and writing_brainstorm do not change the thinking advice."
+ ]
+}

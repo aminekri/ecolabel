@@ -1,0 +1,30 @@
+{"id": "b00", "task": "math", "text": "If a shirt costs $40 after a 20% discount, what was the original price?"}
+{"id": "b01", "task": "math", "text": "Evaluate the integral of x*e^x dx"}
+{"id": "b02", "task": "math", "text": "What is the sum of the interior angles of a hexagon?"}
+{"id": "b03", "task": "math", "text": "Solve the system: 2x + y = 7 and x - y = -1"}
+{"id": "b04", "task": "math", "text": "A bag has 3 red and 5 blue marbles. If I draw two without replacement, what's the probability both are red?"}
+{"id": "b05", "task": "code", "text": "Write a function in Go that reads a JSON file into a struct"}
+{"id": "b06", "task": "code", "text": "my docker container exits immediately with code 137, how do I debug this?"}
+{"id": "b07", "task": "code", "text": "What's the difference between let and const in JavaScript?"}
+{"id": "b08", "task": "code", "text": "Show me how to use async/await with fetch in TypeScript"}
+{"id": "b09", "task": "code", "text": "Refactor this to avoid the nested loops: for a in xs: for b in ys: if a == b: out.append(a)"}
+{"id": "b10", "task": "rewrite_translate", "text": "Translate 'I would like to book a table for two' into Italian."}
+{"id": "b11", "task": "rewrite_translate", "text": "Can you make this paragraph shorter and more direct? We are writing to let you know that, unfortunately, due to unforeseen circumstances, the event has been postponed."}
+{"id": "b12", "task": "rewrite_translate", "text": "Correct my English: yesterday I go to cinema with my friends and we watch a funny movie"}
+{"id": "b13", "task": "rewrite_translate", "text": "Convert this text to British spelling: The color of the neighborhood center was gray."}
+{"id": "b14", "task": "rewrite_translate", "text": "I need the sentence 'The package will arrive on Monday morning' in Spanish for a customer."}
+{"id": "b15", "task": "summarize_extract", "text": "Give me a three-line summary of the French Revolution."}
+{"id": "b16", "task": "summarize_extract", "text": "Here are my notes: call with Dana moved to Wed; contract needs legal review; invoice 4412 unpaid. Pull out the to-dos."}
+{"id": "b17", "task": "summarize_extract", "text": "Summarize the following in one sentence: Researchers at the university found that bees can recognise human faces after brief training, raising new questions about insect cognition."}
+{"id": "b18", "task": "summarize_extract", "text": "What are the main arguments in the article below? The author claims remote work boosts productivity but warns that it weakens mentorship for junior staff, and that companies should plan in-person weeks."}
+{"id": "b19", "task": "summarize_extract", "text": "Extract all the phone numbers from this text: Call the office at 555-0142 or reach Maria on 555-0177 after 6."}
+{"id": "b20", "task": "writing_brainstorm", "text": "Write a limerick about a cat who hates Mondays"}
+{"id": "b21", "task": "writing_brainstorm", "text": "Suggest some themes for a school science fair"}
+{"id": "b22", "task": "writing_brainstorm", "text": "Help me write a polite email declining a job offer"}
+{"id": "b23", "task": "writing_brainstorm", "text": "Come up with a plot twist for my mystery novel where the detective is the culprit"}
+{"id": "b24", "task": "writing_brainstorm", "text": "Write a product description for a handmade ceramic mug"}
+{"id": "b25", "task": "factual_qa", "text": "How far is the moon from the earth?"}
+{"id": "b26", "task": "factual_qa", "text": "Who was the first woman to win a Nobel Prize?"}
+{"id": "b27", "task": "factual_qa", "text": "What does DNA stand for?"}
+{"id": "b28", "task": "factual_qa", "text": "Why do cats purr?"}
+{"id": "b29", "task": "factual_qa", "text": "What is the population of Japan?"}
